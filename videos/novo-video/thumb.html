@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Merri; src: url(teste/fontes/merriweather.ttf); font-weight: 300 900; }
+@font-face { font-family: Anton; src: url(teste/fontes/anton.ttf); }
+html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+#c{position:relative;width:1280px;height:720px;background:url(teste/fundo.jpg) center/cover}
+#v{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 55%,rgba(40,22,5,.45) 100%)}
+.tinta{fill-opacity:1;stroke:#120a03;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fina{stroke-width:7} .verm{stroke:#c4210f;stroke-width:22}
+.rotin{font-family:Merri;font-weight:900}
+.t{position:absolute;left:44px;top:70px;font-family:Anton;color:#120a03;line-height:1.02;font-size:118px;letter-spacing:.5px}
+.t .k{display:inline-block;background:#b3261e;color:#fff4e0;padding:0 18px;border-radius:16px;margin-top:10px;box-shadow:0 7px 0 rgba(30,15,3,.4)}
+</style></head><body><div id="c"><svg width="1280" height="720" style="position:absolute"><g transform="translate(980 330) scale(2.0)"><path class="tinta " data-cor="#c25a12" d="M-120 -50 L120 -50 L95 100 Q90 115 75 115 L-75 115 Q-90 115 -95 100 Z" /><path class="tinta fina" d="M-110 0 L110 0 M-102 50 L102 50 M-60 -50 L-48 115 M0 -50 L0 115 M60 -50 L48 115" /><path class="tinta " d="M-120 -50 Q0 -150 120 -50" /></g><g transform="translate(980 330) scale(2.0)"><path class="tinta verm" d="M-75 -75 L75 75 M75 -75 L-75 75" /></g>
+<g transform="translate(1150 560) scale(0.95)"><circle class="tinta " data-cor="#2e6b30" cx="0" cy="0" r="105"/><text class="rotin" x="0" y="26" text-anchor="middle" style="font-size:78px;fill:#fff1d6">10%</text></g></svg>
+<div class="t">POR QUE JESUS<br>NUNCA COBROU<br><span class="k">O DÍZIMO?</span></div><div id="v"></div></div>
+<script>document.querySelectorAll('[data-cor]').forEach(e=>e.style.fill=e.dataset.cor)</script></body></html>

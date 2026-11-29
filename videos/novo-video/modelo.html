@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dízimo</title>
+<style>
+  @font-face { font-family: Merri; src: url(teste/fontes/merriweather.ttf); font-weight: 300 900; }
+  @font-face { font-family: Cinzel; src: url(teste/fontes/cinzel.ttf); font-weight: 400 900; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #e4c596; }
+  #palco { position: relative; width: 1920px; height: 1080px; background: url(teste/fundo.jpg) center/cover; overflow: hidden; }
+  .cena { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 40%; }
+  svg.des { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .tinta { fill: none; fill-opacity: 0; stroke: #120a03; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; filter: url(#mao); }
+  .fina { stroke-width: 7; }
+  .verm { stroke: #c4210f; stroke-width: 20; }
+  .raio { stroke: #c25a12; stroke-width: 14; }
+  .tracejado { stroke-dasharray: 14 12 !important; stroke-width: 6; }
+  .rot { font-family: Merri; font-weight: 900; font-size: 44px; fill: #120a03; opacity: 0; }
+  .rotin { font-family: Merri; font-weight: 900; opacity: 0; }
+  .preench { opacity: 0; }
+  .frase { position: absolute; left: 130px; right: 130px; text-align: center; font-family: Merri; font-weight: 800;
+           font-size: 60px; line-height: 1.36; color: #120a03; opacity: 0; }
+  .frase .p { display: inline-block; opacity: 0; }
+  .frase .k, .frase .n { font-weight: 900; color: #fff4e0; padding: 0 0.28em; border-radius: 14px; margin: 0 0.04em;
+           box-shadow: 0 4px 0 rgba(30,15,3,0.35); }
+  .frase .k { background: #b3261e; }
+  .frase .n { background: #1f4e8c; }
+  .ref { position: absolute; left: 70px; top: 56px; font-family: Merri; font-weight: 900; font-size: 40px; color: #fff4e0;
+         background: #1f4e8c; padding: 10px 26px; border-radius: 14px; opacity: 0; box-shadow: 0 5px 0 rgba(30,15,3,0.35); }
+  #vinheta { position: absolute; inset: 0; pointer-events: none;
+             background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,22,5,0.34) 100%); }
+  #luz { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
+         background: radial-gradient(circle at 50% 50%, rgba(255,240,200,0.45), rgba(255,240,200,0) 45%); }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="luz"></div>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="mao"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  </svg>
+<!--CENAS-->
+  <div id="vinheta"></div>
+</div>
+<script>
+/*DADOS*/
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
+let CEN = [], DES = [], FRA = [], PAL = [], REF = [];
+function prepara() {
+  document.querySelectorAll('.tinta').forEach(el => {
+    let L = 1500; try { L = el.getTotalLength(); } catch (e) {}
+    if (!el.classList.contains('tracejado')) { el.style.strokeDasharray = L; el.style.strokeDashoffset = L; }
+    el.dataset.L = L;
+  });
+  CEN = CENAS.map(([id, a, b]) => [document.getElementById(id), a, b]);
+  DES = DESENHOS.map(([sel, t, d]) => {
+    const g = document.querySelector(sel);
+    return [t, d, [...g.querySelectorAll('.tinta')], [...g.querySelectorAll('.rot, .rotin, .preench')]];
+  });
+  FRA = [...document.querySelectorAll('.frase')].map(f => [f, +f.dataset.ini, +f.dataset.fim]);
+  PAL = [...document.querySelectorAll('.frase .p')].map(p => [p, +p.dataset.t, p.classList.contains('k') || p.classList.contains('n')]);
+  REF = [...document.querySelectorAll('.ref')].map(r => [r, +r.dataset.t]);
+}
+function render(t) {
+  for (const [el, a, b] of CEN) {
+    const op = Math.min(ease((t - a + 0.2) / 0.45), ease((b + 0.2 - t) / 0.4));
+    if (op <= 0) { if (el.style.opacity !== '0') el.style.opacity = 0; el.style.visibility = 'hidden'; continue; }
+    el.style.visibility = 'visible'; el.style.opacity = op;
+    el.style.transform = `scale(${1 + 0.02 * Math.max(0, Math.min(1, (t - a) / (b - a)))})`;
+  }
+  for (const [t0, d, tintas, outros] of DES) {
+    const p = ease((t - t0) / d), f = ease((t - t0 - d * 0.65) / 0.5);
+    for (const el of tintas) {
+      if (!el.classList.contains('tracejado')) el.style.strokeDashoffset = (+el.dataset.L) * (1 - p);
+      else el.style.opacity = p;
+      if (el.dataset.cor) { el.style.fill = el.dataset.cor; el.style.fillOpacity = f; }
+    }
+    for (const el of outros) el.style.opacity = el.classList.contains('rot') ? p : f;
+  }
+  for (const [f, a, b] of FRA) f.style.opacity = Math.min(ease((t - a + 0.1) / 0.3), ease((b - t) / 0.3));
+  for (const [sp, t0, chave] of PAL) {
+    const p = ease((t - t0 + 0.05) / (chave ? 0.4 : 0.3));
+    sp.style.opacity = p;
+    sp.style.transform = chave ? `scale(${0.7 + 0.3 * p})` : `translateY(${(1 - p) * 12}px)`;
+  }
+  for (const [r, t0] of REF) r.style.opacity = ease((t - t0) / 0.4);
+  document.getElementById('luz').style.transform = `translate(${Math.sin(t * 0.21) * 120}px, ${Math.cos(t * 0.17) * 60}px)`;
+  const fade = Math.min(1, t / 0.6, (FIM - t) / 1.5);
+  document.getElementById('palco').style.filter = fade < 1 ? `brightness(${Math.max(0, fade)})` : 'none';
+}
+window.prepara = prepara; window.render = render;
+</script>
+</body>
+</html>
