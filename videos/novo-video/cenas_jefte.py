@@ -199,3 +199,13 @@ def _resolve(ROTEIRO=ROTEIRO):
 
 
 CENAS, FIM = _resolve() if os.path.exists(TRANS) else ([], 0)
+
+
+def tempo(palavra, depois=0.0):
+    """tempo (s) da primeira vez que a palavra é falada depois de 'depois'"""
+    alvo = _n(palavra)
+    for s in json.load(open(TRANS)):
+        for w in s['words']:
+            if w['s'] >= depois and _n(w['w']).startswith(alvo):
+                return w['s']
+    return depois

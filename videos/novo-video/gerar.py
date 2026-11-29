@@ -59,6 +59,19 @@ def acha(trig, a, b, padrao):
 POS = {1: [960], 2: [640, 1280], 3: [470, 960, 1450], 4: [350, 750, 1170, 1570], 5: [250, 600, 960, 1320, 1670]}
 ESC = {1: 1.55, 2: 1.55, 3: 1.42, 4: 1.22, 5: 1.02}
 cenas_html, desenhos, cenas_js = [], [], []
+EVENTOS = {'cenas': [], 'objetos': [], 'tags': [], 'acoes': [], 'sons': []}
+PUFF = '<g class="puff" style="opacity:0">' + ''.join(f'<circle cx="{(i - 3) * 14}" cy="-8" r="{14 + (i % 3) * 5}" fill="#d9c09a"/>' for i in range(7)) + '</g>'
+
+
+def com_acao(svg_obj, op_acao):
+    """põe data-tacao/data-vel/data-fase no personagem"""
+    if not op_acao:
+        return svg_obj
+    attrs = ' '.join(f'data-{k}="{v}"' for k, v in op_acao.items())
+    return svg_obj.replace('class="pj"', f'class="pj" {attrs}', 1)
+
+
+
 
 
 def frase_html(pal, chaves):
@@ -80,6 +93,7 @@ def frase_html(pal, chaves):
                 grupo.append(pal[j]); j += 1
             txt = ' '.join(html.escape(p['w']) for p in grupo)
             m = re.match(r'^(.*?)([.,?!;:]*)$', txt)
+            EVENTOS['tags'].append(round(grupo[0]['s'], 2))
             partes.append(f'<span class="p {cls}" data-t="{grupo[0]["s"]:.2f}">{m.group(1)}</span>'
                           + (f'<span class="p" data-t="{grupo[-1]["s"]:.2f}">{m.group(2)}</span>' if m.group(2) else ''))
         else:
@@ -134,10 +148,25 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
         svg.append(f'<g class="ambfundo">{ilustra.AMBIENTES[icones["amb"]](**icones.get("op", {}))}</g>')
         for k, it in enumerate(icones.get('itens', [])):
             nome, x, y, esc, trig = it[:5]
-            op = it[5] if len(it) > 5 else {}
+            op = dict(it[5]) if len(it) > 5 else {}
             tt = acha(trig, a, b, a + 0.3 + 0.4 * k)
             gid = f'{cid}_d{k}'
-            svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({x} {y})">{ilustra.OBJETOS[nome](esc, **op)}</g></g>')
+            extra = {}
+            if 'tacao' in op:
+                extra['tacao'] = f"{acha(op.pop('tacao'), a, b, a + 2):.2f}"
+            for kk in ('vel', 'fase'):
+                if kk in op:
+                    extra[kk] = op.pop(kk)
+            fundo = op.pop('fundo', False)
+            obj = com_acao(ilustra.OBJETOS[nome](esc, **op), extra)
+            if 'tacao' in extra:
+                EVENTOS['acoes'].append({'acao': op.get('acao', ''), 't': float(extra['tacao'])})
+            if not fundo:
+                EVENTOS['objetos'].append({'nome': nome, 't': round(tt, 2)})
+            if fundo:
+                svg.append(f'<g transform="translate({x} {y})">{obj}</g>')
+                continue
+            svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({x} {y})">{obj}</g></g><g transform="translate({x} {y})">{PUFF}</g>')
             desenhos.append([f'#{gid}', tt, 0.7, 'pop'])
         topo = None
     elif icones:
@@ -151,12 +180,20 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
                 alt = ilustra.ALTURA.get(nome[2:], 300)
                 larg = 1500 / n
                 k_esc = min(480 / alt, larg * 0.85 / ilustra.LARGURA.get(nome[2:], 300)) * esc_d
-                svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({xs[k]} {cy + 150 * e})">{ilustra.OBJETOS[nome[2:]](k_esc, **op)}</g></g>')
+                extra = {}
+                if 'tacao' in op:
+                    extra['tacao'] = f"{acha(op.pop('tacao'), a, b, a + 2):.2f}"
+                obj = com_acao(ilustra.OBJETOS[nome[2:]](k_esc, **op), extra)
+                EVENTOS['objetos'].append({'nome': nome[2:], 't': round(tt, 2)})
+                if 'tacao' in extra:
+                    EVENTOS['acoes'].append({'acao': op.get('acao', ''), 't': float(extra['tacao'])})
+                svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({xs[k]} {cy + 150 * e})">{obj}</g></g><g transform="translate({xs[k]} {cy + 150 * e})">{PUFF}</g>')
                 desenhos.append([f'#{gid}', tt, 0.7, 'pop'])
                 if rot:
                     svg.append(f'<g class="ic" id="{gid}r"><text class="rot" x="{xs[k]}" y="{cy + 150 * e + 52}" text-anchor="middle">{html.escape(rot)}</text></g>')
                     desenhos.append([f'#{gid}r', tt + 0.5, 0.4])
                 continue
+            EVENTOS['objetos'].append({'nome': 'traco:' + nome, 't': round(tt, 2)})
             g = ICONES[nome](**op)
             gid = f'{cid}_i{k}'
             svg.append(f'<g class="ic" id="{gid}" transform="translate({xs[k]} {cy}) scale({e})">{g}</g>')
@@ -178,15 +215,19 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
     if topo is None:   # ambiente: frase na faixa de baixo
         pags = ''.join(f'<div class="frase faixa" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
                        for pg, pi, pf in paginas(pal, a, b, 16))
-        cenas_html.append(f'<div class="cena amb" id="{cid}"><svg class="des ambsvg" viewBox="0 0 1920 1080">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
+        cenas_html.append(f'<div class="cena amb" id="{cid}" data-a="{a}" data-b="{b}"><svg class="des ambsvg" viewBox="0 0 1920 1080">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
     else:
         pags = ''.join(f'<div class="frase" style="top:{topo}px" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
                        for pg, pi, pf in paginas(pal, a, b))
-        cenas_html.append(f'<div class="cena" id="{cid}"><svg class="des">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
+        cenas_html.append(f'<div class="cena" id="{cid}" data-a="{a}" data-b="{b}"><svg class="des">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
     cenas_js.append([cid, a, b])
+    EVENTOS['cenas'].append({'a': round(a, 2), 'b': round(b, 2), 'amb': icones.get('amb') if isinstance(icones, dict) else None})
 
 modelo = open(os.path.join(AQUI, 'modelo.html')).read()
 pagina = modelo.replace('<!--CENAS-->', '\n'.join(cenas_html)).replace('/*DADOS*/', 'const CENAS = %s; const DESENHOS = %s; const FIM = %s;' % (
     json.dumps(cenas_js), json.dumps(desenhos), FIM))
 open(SAIDA, 'w').write(pagina)
+EVENTOS['fim'] = FIM
+EVENTOS['sons'] = getattr(_m, 'SONS', [])
+json.dump(EVENTOS, open(SAIDA.replace('.html', '.eventos.json'), 'w'), ensure_ascii=False, indent=1)
 print('ok:', len(CENAS), 'cenas,', len(desenhos), 'desenhos')

@@ -31,6 +31,8 @@
            background: rgba(238, 214, 168, 0.94); border: 5px solid #1D1D2B; border-radius: 18px; box-shadow: 0 8px 0 rgba(0,0,0,0.35); }
   .amb .ambsvg { transform-origin: 60% 55%; }
   .chama { transform-box: fill-box; transform-origin: 50% 100%; }
+  .bandeira { transform-box: fill-box; transform-origin: 0% 50%; }
+  .copa { transform-box: fill-box; transform-origin: 50% 100%; }
   #vinheta { position: absolute; inset: 0; pointer-events: none;
              background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,22,5,0.34) 100%); }
   #luz { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
@@ -49,6 +51,75 @@
 </div>
 <script>
 /*DADOS*/
+
+// ================================================================ movimento (personagens, cenário, objetos)
+let PJ = [], VIDA = {};
+const S_ = Math.sin, AB = Math.abs;
+let POEIRA = [];
+function prepPoeira() {
+  const palco = document.getElementById('palco');
+  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 45; i++) {
+    const el = document.createElement('div');
+    const tam = 2 + r() * 4;
+    el.style.cssText = `position:absolute;left:0;top:0;width:${tam}px;height:${tam}px;border-radius:50%;background:#fff3d6;pointer-events:none;filter:blur(${r() < .4 ? 1.5 : 0}px)`;
+    palco.insertBefore(el, document.getElementById('vinheta'));
+    POEIRA.push({ el, x: r() * 1920, y: r() * 1080, vx: 4 + r() * 12, vy: 3 + r() * 10, a: 0.18 + r() * 0.4, f: 0.3 + r() });
+  }
+}
+function prepVida() {
+  prepPoeira();
+  PJ = [...document.querySelectorAll('.pj')].map(el => {
+    const partes = {};
+    el.querySelectorAll('[class^="pj-"]').forEach(p => partes[p.getAttribute('class').slice(3)] = { el: p, px: +p.dataset.px || 0, py: +p.dataset.py || 0 });
+    const cena = el.closest('.cena');
+    return { el, acao: el.dataset.acao, tacao: +(el.dataset.tacao || 1e9), vel: +(el.dataset.vel || 60), fase: +(el.dataset.fase || 0),
+             a: cena ? +cena.dataset.a : 0, partes };
+  });
+  for (const c of ['estrela', 'nuvem', 'fp', 'soldado', 'exercito', 'bandeira', 'copa', 'janela', 'passaro', 'camada', 'luzporta', 'det', 'puff'])
+    VIDA[c] = [...document.querySelectorAll('.' + c)];
+}
+function rot(p, ang, dx = 0, dy = 0) { if (p) p.el.setAttribute('transform', `translate(${dx} ${dy}) rotate(${ang} ${p.px} ${p.py})`); }
+function animaPJ(t) {
+  for (const P of PJ) {
+    const q = P.partes, tl = t + P.fase;
+    if (P.acao === 'anda') {
+      const w = 5.5, x = (t - P.a) * P.vel, bob = -AB(S_(tl * w)) * 8;
+      P.el.setAttribute('transform', `translate(${x} ${bob})`);
+      rot(q.bracoE, S_(tl * w) * 16); rot(q.bracoD, -S_(tl * w) * 12); rot(q.manto, S_(tl * w) * 3); rot(q.cabeca, S_(tl * w * 2) * 1.5);
+      rot(q.corpo, 0);
+    } else if (P.acao === 'danca') {
+      rot(q.corpo, S_(tl * 4.6) * 4); rot(q.bracoE, S_(tl * 9.2) * 9); rot(q.bracoD, -12 + S_(tl * 4.6) * 16);
+      rot(q.cabeca, S_(tl * 4.6 + 1) * 6); rot(q.manto, S_(tl * 4.6 + 0.5) * 5);
+      P.el.setAttribute('transform', `translate(0 ${-AB(S_(tl * 4.6)) * 10})`);
+    } else {   // respira; 'cai' começa respirando e cai no gatilho
+      const k = P.acao === 'cai' ? ease((t - P.tacao) / 0.9) : 0;
+      rot(q.corpo, 0, 0, S_(tl * 2.1) * 3 * (1 - k) + (k ? S_(tl * 7) * 2 * k : 0));
+      rot(q.cabeca, S_(tl * 1.3) * 2.5 + 16 * k);
+      rot(q.manto, S_(tl * 1.1 + 1) * 1.8 + 4 * k);
+      rot(q.bracoE, S_(tl * 1.7) * 3 - 150 * k);
+      rot(q.bracoD, S_(tl * 1.5) * 2 + 140 * k);
+      P.el.setAttribute('transform', `translate(0 ${95 * k}) rotate(${7 * k} 0 0)`);
+      if (q.lanca) q.lanca.el.style.opacity = Math.max(0, 1 - k * 3);
+    }
+  }
+}
+function animaVida(t) {
+  VIDA.estrela.forEach((e, i) => e.style.opacity = 0.35 + 0.65 * AB(S_(t * (0.6 + (i % 7) * 0.25) + i)));
+  VIDA.nuvem.forEach((e, i) => e.setAttribute('transform', `translate(${t * (8 + (i % 3) * 5)} 0)`));
+  VIDA.fp.forEach((e, i) => { const c = ((t * 0.35 + (i % 6) / 6) % 1); e.setAttribute('transform', `translate(${S_(c * 6 + i) * 10} ${-c * 160}) scale(${0.6 + c * 1.4})`); e.style.opacity = 0.45 * S_(c * Math.PI); });
+  VIDA.exercito.forEach(e => { const a = +e.closest('.cena').dataset.a; e.setAttribute('transform', `translate(${-(t - a) * 22} 0)`); });
+  VIDA.soldado.forEach((e, i) => e.setAttribute('transform', `translate(0 ${-AB(S_(t * 6 + i * 0.7)) * 4})`));
+  VIDA.bandeira.forEach((e, i) => e.style.transform = `skewY(${S_(t * 5 + i) * 10}deg) scaleX(${1 + S_(t * 3.3 + i) * 0.08})`);
+  VIDA.copa.forEach((e, i) => e.style.transform = `rotate(${S_(t * 1.2 + i) * 1.6}deg)`);
+  VIDA.janela.forEach((e, i) => e.style.opacity = 0.82 + 0.18 * S_(t * 7.3 + i * 3.1));
+  VIDA.luzporta.forEach(e => e.style.opacity = 0.85 + 0.15 * S_(t * 5.1));
+  VIDA.passaro.forEach((e, i) => { const x = ((t * 70 + i * 520) % 2400) - 240, y = 150 + (i % 3) * 70 + S_(t * 1.4 + i) * 20;
+    e.setAttribute('transform', `translate(${x} ${y}) scale(1 ${0.35 + 0.65 * AB(S_(t * 11 + i))})`); });
+  VIDA.camada.forEach(e => { const c = e.closest('.cena'); const a = +c.dataset.a, b = +c.dataset.b, pr = Math.max(0, Math.min(1, (t - a) / (b - a)));
+    e.setAttribute('transform', `translate(${-(+e.dataset.prof) * 90 * pr} 0)`); });
+}
+
 const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
 let CEN = [], DES = [], FRA = [], PAL = [], REF = [];
 function prepara() {
@@ -66,6 +137,7 @@ function prepara() {
   FRA = [...document.querySelectorAll('.frase')].map(f => [f, +f.dataset.ini, +f.dataset.fim]);
   PAL = [...document.querySelectorAll('.frase .p')].map(p => [p, +p.dataset.t, p.classList.contains('k') || p.classList.contains('n')]);
   REF = [...document.querySelectorAll('.ref')].map(r => [r, +r.dataset.t]);
+  prepVida();
 }
 function render(t) {
   for (const [el, a, b] of CEN) {
@@ -77,10 +149,19 @@ function render(t) {
     else el.style.transform = `scale(${1 + 0.02 * pr})`;
   }
   for (const [t0, d, tintas, outros, gp] of DES) {
-    if (gp) {   // objeto detalhado: entra subindo e crescendo
-      const p = ease((t - t0) / d);
-      gp.style.opacity = p;
-      gp.style.transform = `translateY(${(1 - p) * 40}px)`;
+    if (gp) {   // objeto detalhado: cai e quica, solta poeira e fica flutuando de leve
+      const u = Math.max(0, Math.min(1, (t - t0) / d));
+      const back = u <= 0 ? 0 : 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
+      gp.style.opacity = Math.min(1, u * 2.5);
+      const flut = u >= 1 ? S_((t - t0) * 1.6 + t0) * 5 : 0;
+      gp.style.transformBox = 'fill-box'; gp.style.transformOrigin = '50% 100%';
+      gp.style.transform = `translateY(${(1 - u) * -60 + flut}px) scale(${0.7 + 0.3 * back}) rotate(${u >= 1 ? S_((t - t0) * 1.1) * 1.2 : (1 - u) * -6}deg)`;
+      const puff = gp.nextElementSibling;
+      if (puff && puff.classList.contains('puff')) {
+        const v = (t - t0 - d * 0.55) / 0.9;
+        puff.style.opacity = v > 0 && v < 1 ? 0.7 * (1 - v) : 0;
+        puff.querySelectorAll('circle').forEach((c, i) => c.setAttribute('transform', `translate(${(i - 3) * 22 * Math.max(0, v)} ${-12 * Math.max(0, v)}) scale(${0.5 + Math.max(0, v) * 1.6})`));
+      }
       continue;
     }
     const p = ease((t - t0) / d), f = ease((t - t0 - d * 0.65) / 0.5);
@@ -98,6 +179,9 @@ function render(t) {
     sp.style.transform = chave ? `scale(${0.7 + 0.3 * p})` : `translateY(${(1 - p) * 12}px)`;
   }
   for (const [r, t0] of REF) r.style.opacity = ease((t - t0) / 0.4);
+  animaPJ(t); animaVida(t);
+  POEIRA.forEach((p, i) => { const x = (p.x + t * p.vx) % 1920, y = (p.y - t * p.vy + 1080) % 1080;
+    p.el.style.transform = `translate(${x}px, ${y}px)`; p.el.style.opacity = p.a * (0.6 + 0.4 * S_(t * p.f + i)); });
   document.querySelectorAll('.chama').forEach((c, i) => c.style.transform = `scale(${1 + 0.05 * Math.sin(t * 9 + i)}, ${1 + 0.09 * Math.sin(t * 7.3 + i * 2)})`);
   document.getElementById('luz').style.transform = `translate(${Math.sin(t * 0.21) * 120}px, ${Math.cos(t * 0.17) * 60}px)`;
   const fade = Math.min(1, t / 0.6, (FIM - t) / 1.5);

@@ -1,0 +1,134 @@
+{
+ "cenas": [
+  {
+   "a": 0.0,
+   "b": 4.05,
+   "amb": "cidade_noite"
+  },
+  {
+   "a": 4.05,
+   "b": 16.35,
+   "amb": "deserto_dia"
+  },
+  {
+   "a": 16.35,
+   "b": 30.41,
+   "amb": "cidade_noite"
+  },
+  {
+   "a": 30.41,
+   "b": 43.43,
+   "amb": null
+  },
+  {
+   "a": 43.43,
+   "b": 50.55,
+   "amb": null
+  },
+  {
+   "a": 50.55,
+   "b": 65.85,
+   "amb": null
+  },
+  {
+   "a": 65.85,
+   "b": 81.95,
+   "amb": null
+  },
+  {
+   "a": 81.95,
+   "b": 89.83,
+   "amb": null
+  }
+ ],
+ "objetos": [
+  {
+   "nome": "jefte",
+   "t": 4.35
+  },
+  {
+   "nome": "filha",
+   "t": 21.9
+  },
+  {
+   "nome": "jefte",
+   "t": 30.66
+  },
+  {
+   "nome": "pergaminho",
+   "t": 38.4
+  },
+  {
+   "nome": "jefte",
+   "t": 43.68
+  },
+  {
+   "nome": "traco:interrogacao",
+   "t": 50.8
+  },
+  {
+   "nome": "altar",
+   "t": 58.04
+  },
+  {
+   "nome": "traco:monte",
+   "t": 64.88
+  },
+  {
+   "nome": "pergaminho",
+   "t": 66.1
+  },
+  {
+   "nome": "traco:cruz",
+   "t": 80.92
+  },
+  {
+   "nome": "lamparina",
+   "t": 82.2
+  }
+ ],
+ "tags": [
+  0.72,
+  9.44,
+  18.96,
+  26.98,
+  38.4,
+  40.04,
+  44.76,
+  48.64,
+  56.18,
+  60.82,
+  70.8,
+  80.92,
+  82.5
+ ],
+ "acoes": [
+  {
+   "acao": "cai",
+   "t": 33.34
+  }
+ ],
+ "sons": [
+  {
+   "som": "sfx_porta_range",
+   "em": 18.76,
+   "db": -12
+  },
+  {
+   "som": "sfx_corneta",
+   "em": 4.4,
+   "db": -20
+  },
+  {
+   "som": "impact-bass-2",
+   "em": 56.18,
+   "db": -14
+  },
+  {
+   "som": "chime",
+   "em": 82.5,
+   "db": -18
+  }
+ ],
+ "fim": 90.23
+}
