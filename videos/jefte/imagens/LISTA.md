@@ -9,3 +9,7 @@
 28 DIVIDIDA escriba/mapa/rei de Amom | 29 DIVIDIDA Espírito/voto/batalha | 30 CENA filha dança em Mizpá com amigas
 31 ELEMENTOS tamborim, véu, sandálias, lança, túnica rasgada | 32 DIVIDIDA Moriá (subida/anjo/carneiro)
 33 CENA abraço Jefté e filha
+34 ELEMENTOS rolo, moedas, balança, cordeiro, tábuas | 35 DIVIDIDA dois meses (amigas/rocha/volta)
+36 CENA historiador | 37 ELEMENTOS ídolo caído, altar apagado, pergaminho, lamparina
+38 DIVIDIDA Efraim/vau do Jordão/Jefté velho | 39 ELEMENTOS tocha+jarro, espada, colunas, harpa, lança
+40 CENA cruz | 41 DIVIDIDA moças/carneiro/cruz | 42 CENA lamparina à noite
