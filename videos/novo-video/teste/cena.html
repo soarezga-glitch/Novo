@@ -12,17 +12,20 @@
   #palco { position: relative; width: 1920px; height: 1080px; background: url(fundo.jpg) center/cover; overflow: hidden; }
   .cena { position: absolute; inset: 0; opacity: 0; }
   svg.des { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; transform: scale(1.3); transform-origin: 960px 230px; }
-  .tinta { fill: none; stroke: #3b2a17; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#mao); }
-  .fina { stroke-width: 3.2; }
-  .ouro { stroke: #a8741c; }
-  .verm { stroke: #8f2a1a; stroke-width: 9; }
+  .tinta { fill: none; fill-opacity: 0; stroke: #1e1209; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; filter: url(#mao); }
+  .fina { stroke-width: 6; }
+  .ouro { stroke: #c98a12; }
+  .verm { stroke: #c4210f; stroke-width: 15; }
   .preench { stroke: none; fill: #3b2a17; opacity: 0; }
-  .rot { font-family: Caveat; font-size: 46px; fill: #3b2a17; opacity: 0; }
+  .rot { font-family: Caveat; font-size: 56px; font-weight: 700; fill: #1e1209; opacity: 0; }
   .frase { position: absolute; left: 160px; right: 160px; text-align: center; font-family: Cormorant; font-weight: 600;
-           font-size: 80px; line-height: 1.16; color: #2e2112; font-weight: 700; word-spacing: 0.06em; }
+           font-size: 82px; line-height: 1.18; color: #1a1008; font-weight: 700; word-spacing: 0.06em;
+           text-shadow: 0 0 22px rgba(255,246,225,0.95), 0 0 6px rgba(255,246,225,0.8); }
   .frase .p { display: inline-block; opacity: 0; }
-  .frase .d { color: #8f2a1a; font-family: Cinzel; font-weight: 700; font-size: 0.86em; letter-spacing: 0.02em; }
-  .frase .o { color: #9a6812; font-family: Cinzel; font-weight: 700; font-size: 0.86em; }
+  .frase .d, .frase .o { font-family: Cinzel; font-weight: 800; font-size: 0.9em; letter-spacing: 0.02em; padding: 0 0.12em;
+           background: linear-gradient(transparent 52%, rgba(247,190,40,0.78) 52%, rgba(247,190,40,0.78) 92%, transparent 92%) no-repeat 0 0 / 0% 100%; }
+  .frase .d { color: #b3190d; }
+  .frase .o { color: #7a3c00; }
   .titulo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-family: Cinzel; color: #2e2112; text-align: center; }
   .titulo .a { font-size: 58px; letter-spacing: 0.08em; color: #9a6812; }
@@ -52,10 +55,10 @@
   <div class="cena" id="c1">
     <svg class="des">
       <g transform="translate(560 170)">
-        <use href="#livro" class="tinta d1" x="0"/>
-        <use href="#livro" class="tinta d1" x="200"/>
-        <use href="#livro" class="tinta d1" x="400"/>
-        <use href="#livro" class="tinta d1" x="600"/>
+        <use href="#livro" class="tinta d1" data-cor="#b8432a" x="0"/>
+        <use href="#livro" class="tinta d1" data-cor="#3e5f95" x="200"/>
+        <use href="#livro" class="tinta d1" data-cor="#6f8a2e" x="400"/>
+        <use href="#livro" class="tinta d1" data-cor="#a8702a" x="600"/>
       </g>
       <text class="rot r1" x="620" y="410" text-anchor="middle">Mateus</text>
       <text class="rot r2" x="820" y="410" text-anchor="middle">Marcos</text>
@@ -73,15 +76,15 @@
   <div class="cena" id="c2">
     <svg class="des">
       <g transform="translate(700 120)">
-        <path class="tinta d2" d="M0 40 Q0 0 40 0 L480 0 Q520 0 520 40 Q520 80 480 80 L440 80 L440 330 Q440 370 400 370 L0 370 Q-40 370 -40 330 Q-40 290 0 290 Z"/>
+        <path class="tinta d2" data-cor="#f7ead0" d="M0 40 Q0 0 40 0 L480 0 Q520 0 520 40 Q520 80 480 80 L440 80 L440 330 Q440 370 400 370 L0 370 Q-40 370 -40 330 Q-40 290 0 290 Z"/>
         <path class="tinta fina d2" d="M60 110 L380 110 M60 150 L340 150 M60 190 L370 190 M60 230 L300 230"/>
       </g>
       <g transform="translate(1110 330)">
-        <circle class="tinta d2b" cx="0" cy="0" r="78"/>
-        <path class="tinta d2b" d="M55 55 L150 150" style="stroke-width:14"/>
+        <circle class="tinta d2b" data-cor="#9cc6e6" cx="0" cy="0" r="78"/>
+        <path class="tinta d2b" d="M55 55 L150 150" style="stroke-width:22;stroke:#6b3d14"/>
       </g>
-      <path class="tinta ouro d2c" style="stroke-width:12" d="M1310 170 Q1310 110 1370 110 Q1430 110 1430 165 Q1430 205 1385 225 Q1370 233 1370 265 L1370 285"/>
-      <circle class="preench ponto" cx="1370" cy="330" r="10" style="fill:#a8741c"/>
+      <path class="tinta ouro d2c" style="stroke-width:20" d="M1310 170 Q1310 110 1370 110 Q1430 110 1430 165 Q1430 205 1385 225 Q1370 233 1370 265 L1370 285"/>
+      <circle class="preench ponto" cx="1370" cy="332" r="15" style="fill:#c98a12"/>
     </svg>
     <div class="frase" style="top:640px" data-ini="10.4" data-fim="15.6">Pra quem lê o texto com atenção, esse <b class="o">silêncio</b> levanta uma pergunta difícil de ignorar.</div>
   </div>
@@ -90,13 +93,13 @@
   <div class="cena" id="c3">
     <svg class="des">
       <g transform="translate(470 110)">
-        <path class="tinta d3" d="M0 300 L0 70 Q0 0 70 0 Q140 0 140 70 L140 300 Z"/>
-        <path class="tinta d3" d="M150 300 L150 70 Q150 0 220 0 Q290 0 290 70 L290 300 Z"/>
+        <path class="tinta d3" data-cor="#a39b8c" d="M0 300 L0 70 Q0 0 70 0 Q140 0 140 70 L140 300 Z"/>
+        <path class="tinta d3" data-cor="#b5ad9d" d="M150 300 L150 70 Q150 0 220 0 Q290 0 290 70 L290 300 Z"/>
         <path class="tinta fina d3" d="M30 110 L110 110 M30 150 L110 150 M30 190 L110 190 M30 230 L100 230 M180 110 L260 110 M180 150 L260 150 M180 190 L260 190 M180 230 L250 230"/>
       </g>
       <text class="rot r5" x="615" y="465" text-anchor="middle">lei de Israel</text>
       <g transform="translate(1180 190)">
-        <path class="tinta d4" d="M0 40 L260 40 L230 220 Q225 240 205 240 L55 240 Q35 240 30 220 Z"/>
+        <path class="tinta d4" data-cor="#d39a45" d="M0 40 L260 40 L230 220 Q225 240 205 240 L55 240 Q35 240 30 220 Z"/>
         <path class="tinta fina d4" d="M15 90 L245 90 M22 140 L238 140 M28 190 L232 190 M70 40 L80 240 M130 40 L130 240 M190 40 L180 240"/>
         <path class="tinta d4" d="M10 40 Q130 -60 250 40"/>
       </g>
@@ -107,14 +110,14 @@
 
   <!-- 4: atravessa a Bíblia inteira -->
   <div class="cena" id="c4">
-    <svg class="des">
-      <path class="tinta d5" d="M240 330 Q960 280 1680 330"/>
+    <svg class="des" style="transform: scale(1.0); top: 40px">
+      <path class="tinta ouro d5" style="stroke-width:14" d="M240 330 Q960 280 1680 330"/>
       <g class="marcos">
-        <circle class="tinta m m1" cx="300" cy="326" r="16"/><text class="rot r7" x="300" y="410" text-anchor="middle">Gênesis</text>
-        <circle class="tinta m m2" cx="640" cy="310" r="16"/><text class="rot r8" x="640" y="390" text-anchor="middle">a Lei</text>
-        <circle class="tinta m m3" cx="960" cy="305" r="16"/><text class="rot r9" x="960" y="385" text-anchor="middle">os Profetas</text>
-        <circle class="tinta m m4" cx="1280" cy="310" r="16"/><text class="rot r10" x="1280" y="390" text-anchor="middle">Jesus</text>
-        <circle class="tinta m m5" cx="1620" cy="326" r="16"/><text class="rot r11" x="1620" y="410" text-anchor="middle">os Apóstolos</text>
+        <circle data-cor="#c4210f" class="tinta m m1" cx="300" cy="326" r="16"/><text class="rot r7" x="300" y="410" text-anchor="middle">Gênesis</text>
+        <circle data-cor="#c4210f" class="tinta m m2" cx="640" cy="310" r="16"/><text class="rot r8" x="640" y="390" text-anchor="middle">a Lei</text>
+        <circle data-cor="#c4210f" class="tinta m m3" cx="960" cy="305" r="16"/><text class="rot r9" x="960" y="385" text-anchor="middle">os Profetas</text>
+        <circle data-cor="#c4210f" class="tinta m m4" cx="1280" cy="310" r="16"/><text class="rot r10" x="1280" y="390" text-anchor="middle">Jesus</text>
+        <circle data-cor="#c4210f" class="tinta m m5" cx="1620" cy="326" r="16"/><text class="rot r11" x="1620" y="410" text-anchor="middle">os Apóstolos</text>
       </g>
     </svg>
     <div class="frase" style="top:600px" data-ini="25.3" data-fim="33.0">A resposta não está em um único versículo. Ela atravessa a <b class="o">Bíblia inteira</b>, do livro de Gênesis até as cartas dos apóstolos.</div>
@@ -124,10 +127,10 @@
   <div class="cena" id="c5">
     <svg class="des">
       <g transform="translate(960 330)">
-        <path class="tinta d6" d="M0 -10 Q-150 -80 -320 -40 L-320 150 Q-150 110 0 180 Q150 110 320 150 L320 -40 Q150 -80 0 -10 Z"/>
+        <path class="tinta d6" data-cor="#f7ead0" d="M0 -10 Q-150 -80 -320 -40 L-320 150 Q-150 110 0 180 Q150 110 320 150 L320 -40 Q150 -80 0 -10 Z"/>
         <path class="tinta d6" d="M0 -10 L0 180"/>
         <path class="tinta fina d6" d="M-270 10 Q-150 -20 -40 20 M-270 50 Q-150 20 -40 60 M-270 90 Q-150 60 -40 100 M40 20 Q150 -20 270 10 M40 60 Q150 20 270 50 M40 100 Q150 60 270 90"/>
-        <path class="tinta ouro d7" d="M0 -60 L0 -170 M-90 -50 L-170 -140 M90 -50 L170 -140 M-170 -10 L-280 -70 M170 -10 L280 -70"/>
+        <path class="tinta ouro d7" style="stroke-width:13" d="M0 -60 L0 -170 M-90 -50 L-170 -140 M90 -50 L170 -140 M-170 -10 L-280 -70 M170 -10 L280 -70"/>
       </g>
     </svg>
     <div class="frase" style="top:660px" data-ini="33.1" data-fim="38.4">E quando você a encontra, ela muda a forma como você lê esse assunto <b class="d">para sempre</b>.</div>
@@ -202,7 +205,10 @@ function render(t) {
     document.querySelectorAll(sel).forEach(el => {
       const p = ease((t - a) / d);
       if (el.classList.contains('rot') || el.classList.contains('preench')) el.style.opacity = p;
-      else el.style.strokeDashoffset = (+el.dataset.L) * (1 - p);
+      else {
+        el.style.strokeDashoffset = (+el.dataset.L) * (1 - p);
+        if (el.dataset.cor) { el.style.fill = el.dataset.cor; el.style.fillOpacity = ease((t - a - d * 0.7) / 0.6); }
+      }
     });
   }
   document.querySelectorAll('.frase .p').forEach(sp => {
@@ -210,6 +216,8 @@ function render(t) {
     sp.style.opacity = p;
     sp.style.transform = `translateY(${(1 - p) * 14}px)`;
     sp.style.filter = p < 1 ? `blur(${(1 - p) * 4}px)` : 'none';
+    if (sp.classList.contains('d') || sp.classList.contains('o'))
+      sp.style.backgroundSize = `${100 * ease((t - (+sp.dataset.t) - 0.25) / 0.45)}% 100%`;
   });
   const luz = document.getElementById('luz');
   luz.style.transform = `translate(${Math.sin(t * 0.21) * 120}px, ${Math.cos(t * 0.17) * 60}px)`;
