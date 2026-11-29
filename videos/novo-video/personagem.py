@@ -11,20 +11,18 @@ MODELO = 'SG161222/RealVisXL_V5.0_Lightning'
 DT = torch.bfloat16
 
 # ficha fixa do personagem (sempre a mesma descrição = mesmo rosto e roupa)
-JEFTE = ('Jephthah, a 45 year old ancient Israelite warrior, olive skin, short dark beard with grey streaks, weathered face, '
-         'deep brown eyes, dark wavy hair, beige linen head wrap, dark red wool tunic, leather belt, '
-         'simple bronze scale armor vest, brown wool cloak, leather sandals')
+JEFTE = ('45 year old Israelite warrior, olive skin, dark beard with grey streaks, '
+         'red head wrap, dark red tunic, bronze scale vest, brown cloak, leather sandals')
 POSES = {
-    'retrato': ('close-up portrait of {p}, looking at the camera, serious expression', (1344, 768)),
-    'meio': ('waist-up shot of {p}, standing, right hand resting on the hilt of a sword at his belt, left arm relaxed at his side, ancient stone village behind him', (1344, 768)),
-    'corpo': ('full body shot of {p}, standing straight on a dusty road, holding a tall wooden spear upright in his right hand, left arm relaxed, both feet on the ground, hills of Gilead behind him', (1344, 768)),
-    'anda': ('full body shot of {p}, walking toward the camera on a desert road, natural stride, arms swinging naturally, an army with banners far behind him, golden hour', (1344, 768)),
-    'joelhos': ('{p}, kneeling on both knees in the dust of a village street, both hands covering his face, weeping, shoulders bent, full body visible, dusk light', (1344, 768)),
+    'retrato': ('close-up portrait, serious expression, {p}', (1344, 768)),
+    'meio': ('waist-up shot, right hand on sword hilt at his belt, left arm relaxed, stone village behind, {p}', (1344, 768)),
+    'corpo': ('full body, standing on a dusty road, right hand holding a tall spear upright, feet on the ground, desert hills, {p}', (1344, 768)),
+    'anda': ('full body, walking toward the camera on a desert road, arms swinging naturally, army far behind, golden hour, {p}', (1344, 768)),
+    'joelhos': ('full body, kneeling on both knees in a dusty street, both hands covering his face, weeping, dusk, {p}', (1344, 768)),
 }
-ESTILO = ', photorealistic, cinematic film still, natural skin texture, detailed hands with five fingers, correct anatomy, 50mm lens, soft dramatic light, high detail'
-NEG = ('deformed, bad anatomy, extra limbs, extra arms, extra legs, missing fingers, extra fingers, fused fingers, mutated hands, '
-       'malformed face, asymmetric eyes, cross-eyed, blurry, cartoon, painting, text, watermark, medieval armor, plate armor, '
-       'roman helmet, knight, modern clothes, cleavage')
+ESTILO = ', photorealistic film still, correct anatomy, detailed hands'
+NEG = ('bad anatomy, extra arms, extra legs, extra fingers, missing fingers, fused fingers, mutated hands, deformed face, '
+       'cross-eyed, blurry, cartoon, text, watermark, plate armor, helmet, knight, modern clothes')
 
 _p = {}
 
