@@ -143,6 +143,36 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
                        f'<text class="rot" x="{x}" y="{y + 90}" text-anchor="middle">{rot}</text></g>')
             desenhos.append([f'#{cid}_m{k}', tt, 0.5])
         topo = 560
+    elif isinstance(icones, dict) and 'img' in icones:
+        # IMAGEM REALISTA (gerada por IA) em tela cheia + câmera + efeitos de luz + troca de imagem na fala
+        IMG = lambda f: f'<image href="{f}" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>'
+        svg.append(IMG(icones['img']))
+        for f2, trig2 in icones.get('trocas', []):
+            t2 = acha(trig2, a, b, (a + b) / 2)
+            svg.append(f'<g class="troca" data-t="{t2:.2f}" style="opacity:0">{IMG(f2)}</g>')
+        for fx in icones.get('fx', []):
+            tipo, x, y = fx[:3]
+            if tipo == 'brilho':
+                cor = fx[3] if len(fx) > 3 else '#ffb347'
+                gid = ilustra.uid('br')
+                svg.append(f'<defs><radialGradient id="{gid}"><stop offset="0" stop-color="{cor}" stop-opacity=".55"/><stop offset="1" stop-color="{cor}" stop-opacity="0"/></radialGradient></defs>'
+                           f'<circle class="brilho" cx="{x}" cy="{y}" r="{fx[4] if len(fx) > 4 else 260}" fill="url(#{gid})" style="mix-blend-mode:screen"/>')
+            elif tipo == 'fumaca':
+                svg.append(ilustra.fumaca(x, y, cor='#cfc7bd', n=7, r=22).replace('<circle', '<circle opacity=".5"'))
+            elif tipo == 'abre':   # luz de porta que se abre: (abre, x0, y0, x1, y1, palavra)
+                x1, y1, trig = fx[3], fx[4], fx[5]
+                tt = acha(trig, a, b, a + 1)
+                gid = ilustra.uid('pa')
+                svg.append(f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb347"/></linearGradient>'
+                           f'<radialGradient id="{gid}r"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient></defs>'
+                           f'<g class="troca" data-t="{tt:.2f}" style="opacity:0;mix-blend-mode:screen">'
+                           f'<rect class="brilho" x="{x}" y="{y}" width="{x1 - x}" height="{y1 - y}" fill="url(#{gid})" opacity=".9"/>'
+                           f'<path d="M{x} {y1} L{x1} {y1} L{x1 + 260} 1080 L{x - 260} 1080 Z" fill="url(#{gid}r)"/>'
+                           f'<circle cx="{(x + x1) / 2}" cy="{(y + y1) / 2}" r="{(x1 - x) * 1.6}" fill="url(#{gid}r)"/></g>')
+            elif tipo == 'faiscas':
+                svg.append(''.join(f'<g transform="translate({x + (k % 5 - 2) * 18} {y})"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g>' for k in range(10)))
+        topo = None
+        EVENTOS.setdefault('sons_cena', []).append({'a': a, 'b': b, 'som': icones.get('som', [])})
     elif isinstance(icones, dict):
         # AMBIENTE: ilustração em tela cheia + objetos detalhados posicionados + frase na faixa de pergaminho
         svg.append(f'<g class="ambfundo">{ilustra.AMBIENTES[icones["amb"]](**icones.get("op", {}))}</g>')
@@ -215,7 +245,8 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
     if topo is None:   # ambiente: frase na faixa de baixo
         pags = ''.join(f'<div class="frase faixa" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
                        for pg, pi, pf in paginas(pal, a, b, 16))
-        cenas_html.append(f'<div class="cena amb" id="{cid}" data-a="{a}" data-b="{b}"><svg class="des ambsvg" viewBox="0 0 1920 1080">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
+        cam = icones.get('cam', 'in') if isinstance(icones, dict) else 'in'
+        cenas_html.append(f'<div class="cena amb" id="{cid}" data-a="{a}" data-b="{b}" data-cam="{cam}"><svg class="des ambsvg" viewBox="0 0 1920 1080">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
     else:
         pags = ''.join(f'<div class="frase" style="top:{topo}px" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
                        for pg, pi, pf in paginas(pal, a, b))

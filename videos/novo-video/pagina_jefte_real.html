@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dízimo</title>
+<style>
+  @font-face { font-family: Merri; src: url(teste/fontes/merriweather.ttf); font-weight: 300 900; }
+  @font-face { font-family: Cinzel; src: url(teste/fontes/cinzel.ttf); font-weight: 400 900; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #e4c596; }
+  #palco { position: relative; width: 1920px; height: 1080px; background: url(teste/fundo.jpg) center/cover; overflow: hidden; }
+  .cena { position: absolute; inset: 0; opacity: 0; transform-origin: 50% 40%; }
+  svg.des { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .tinta { fill: none; fill-opacity: 0; stroke: #120a03; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; filter: url(#mao); }
+  .fina { stroke-width: 7; }
+  .verm { stroke: #c4210f; stroke-width: 20; }
+  .raio { stroke: #c25a12; stroke-width: 14; }
+  .tracejado { stroke-dasharray: 14 12 !important; stroke-width: 6; }
+  .rot { font-family: Merri; font-weight: 900; font-size: 44px; fill: #120a03; opacity: 0; }
+  .rotin { font-family: Merri; font-weight: 900; opacity: 0; }
+  .preench { opacity: 0; }
+  .frase { position: absolute; left: 130px; right: 130px; text-align: center; font-family: Merri; font-weight: 800;
+           font-size: 60px; line-height: 1.36; color: #120a03; opacity: 0; }
+  .frase .p { display: inline-block; opacity: 0; }
+  .frase .k, .frase .n { font-weight: 900; color: #fff4e0; padding: 0 0.28em; border-radius: 14px; margin: 0 0.04em;
+           box-shadow: 0 4px 0 rgba(30,15,3,0.35); }
+  .frase .k { background: #b3261e; }
+  .frase .n { background: #1f4e8c; }
+  .ref { position: absolute; left: 70px; top: 56px; font-family: Merri; font-weight: 900; font-size: 40px; color: #fff4e0;
+         background: #1f4e8c; padding: 10px 26px; border-radius: 14px; opacity: 0; box-shadow: 0 5px 0 rgba(30,15,3,0.35); }
+  .frase.faixa { top: auto; bottom: 46px; left: 150px; right: 150px; font-size: 50px; line-height: 1.3; padding: 18px 34px;
+           background: rgba(238, 214, 168, 0.94); border: 5px solid #1D1D2B; border-radius: 18px; box-shadow: 0 8px 0 rgba(0,0,0,0.35); }
+  .amb .ambsvg { transform-origin: 50% 50%; }
+  .chama { transform-box: fill-box; transform-origin: 50% 100%; }
+  .bandeira { transform-box: fill-box; transform-origin: 0% 50%; }
+  .copa { transform-box: fill-box; transform-origin: 50% 100%; }
+  #vinheta { position: absolute; inset: 0; pointer-events: none;
+             background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,22,5,0.34) 100%); }
+  #luz { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
+         background: radial-gradient(circle at 50% 50%, rgba(255,240,200,0.45), rgba(255,240,200,0) 45%); }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="luz"></div>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="mao"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  </svg>
+<div class="cena amb" id="c0" data-a="0.0" data-b="4.05" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/porta_a.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><defs><radialGradient id="br1"><stop offset="0" stop-color="#ffc85a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="330" cy="520" r="160" fill="url(#br1)" style="mix-blend-mode:screen"/><defs><radialGradient id="br2"><stop offset="0" stop-color="#ffc85a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="1520" cy="560" r="120" fill="url(#br2)" style="mix-blend-mode:screen"/></svg><div class="frase faixa" data-ini="0.00" data-fim="4.05"><span class="p" data-t="0.00">Existe</span> <span class="p" data-t="0.56">uma</span> <span class="p k" data-t="0.72">porta</span> <span class="p" data-t="1.04">na</span> <span class="p" data-t="1.22">Bíblia</span> <span class="p" data-t="1.62">que</span> <span class="p" data-t="2.06">nunca</span> <span class="p" data-t="2.32">deveria</span> <span class="p" data-t="2.80">ter</span> <span class="p" data-t="2.96">sido</span> <span class="p" data-t="3.18">aberta.</span></div></div>
+<div class="cena amb" id="c1" data-a="4.05" data-b="16.35" data-cam="esq"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/general.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><g class="troca" data-t="9.44" style="opacity:0"><image href="../jefte/ia/abertura/exercito.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></g></svg><div class="frase faixa" data-ini="4.05" data-fim="9.29"><span class="p" data-t="4.20">Um</span> <span class="p" data-t="4.44">general</span> <span class="p" data-t="4.80">volta</span> <span class="p" data-t="5.12">pra</span> <span class="p" data-t="5.40">casa</span> <span class="p" data-t="5.70">depois</span> <span class="p" data-t="6.00">de</span> <span class="p" data-t="6.18">vencer</span> <span class="p" data-t="6.48">uma</span> <span class="p" data-t="6.70">guerra</span> <span class="p" data-t="7.06">que</span> <span class="p" data-t="7.26">todos</span> <span class="p" data-t="7.60">davam</span> <span class="p" data-t="8.00">como</span> <span class="p" data-t="8.20">perdida.</span></div><div class="frase faixa" data-ini="9.29" data-fim="16.35"><span class="p k" data-t="9.44">Vinte cidades</span> <span class="p" data-t="10.12">conquistadas.</span> <span class="p" data-t="11.54">O</span> <span class="p" data-t="11.64">inimigo</span> <span class="p" data-t="12.06">destruído.</span> <span class="p" data-t="13.24">O</span> <span class="p" data-t="13.32">povo</span> <span class="p" data-t="13.54">inteiro</span> <span class="p" data-t="13.92">livre</span> <span class="p" data-t="14.30">de</span> <span class="p" data-t="14.52">18</span> <span class="p" data-t="14.86">anos</span> <span class="p" data-t="15.24">de</span> <span class="p" data-t="15.40">opressão.</span></div></div>
+<div class="cena amb" id="c2" data-a="16.35" data-b="25.41" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/porta_a.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><g class="troca" data-t="21.90" style="opacity:0"><image href="../jefte/ia/abertura/filha_a.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></g><defs><linearGradient id="pa3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb347"/></linearGradient><radialGradient id="pa3r"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient></defs><g class="troca" data-t="19.60" style="opacity:0;mix-blend-mode:screen"><rect class="brilho" x="935" y="575" width="215" height="350" fill="url(#pa3)" opacity=".9"/><path d="M935 925 L1150 925 L1410 1080 L675 1080 Z" fill="url(#pa3r)"/><circle cx="1042.5" cy="750.0" r="344.0" fill="url(#pa3r)"/></g></svg><div class="frase faixa" data-ini="16.35" data-fim="20.47"><span class="p" data-t="16.50">E</span> <span class="p" data-t="16.64">quando</span> <span class="p" data-t="16.80">ele</span> <span class="p" data-t="16.98">chega</span> <span class="p" data-t="17.24">diante</span> <span class="p" data-t="17.62">da</span> <span class="p" data-t="17.80">própria</span> <span class="p" data-t="18.10">casa,</span> <span class="p k" data-t="18.96">a porta se abre</span><span class="p" data-t="19.60">.</span></div><div class="frase faixa" data-ini="20.47" data-fim="25.41"><span class="p" data-t="20.62">Lá</span> <span class="p" data-t="20.94">de</span> <span class="p" data-t="21.08">dentro</span> <span class="p" data-t="21.44">sai</span> <span class="p" data-t="21.64">alguém</span> <span class="p" data-t="21.90">correndo,</span> <span class="p" data-t="22.56">tocando</span> <span class="p" data-t="22.82">um</span> <span class="p" data-t="23.02">tamborim</span> <span class="p" data-t="23.46">e</span> <span class="p" data-t="23.82">dançando</span> <span class="p" data-t="24.32">de</span> <span class="p" data-t="24.48">alegria.</span></div></div>
+<div class="cena amb" id="c3" data-a="25.41" data-b="30.41" data-cam="out"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/filha_b.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></svg><div class="frase faixa" data-ini="25.41" data-fim="30.41"><span class="p" data-t="25.56">É</span> <span class="p" data-t="25.72">a</span> <span class="p" data-t="25.80">filha</span> <span class="p" data-t="26.10">dele,</span> <span class="p" data-t="26.86">a</span> <span class="p k" data-t="26.98">única filha</span><span class="p" data-t="27.22">.</span> <span class="p" data-t="27.72">Ele</span> <span class="p" data-t="28.28">não</span> <span class="p" data-t="28.44">tinha</span> <span class="p" data-t="28.68">mais</span> <span class="p" data-t="28.92">nenhum</span> <span class="p" data-t="29.20">filho</span> <span class="p" data-t="29.54">no</span> <span class="p" data-t="29.70">mundo.</span></div></div>
+<div class="cena amb" id="c4" data-a="30.41" data-b="35.83" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/joelhos_b.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></svg><div class="frase faixa" data-ini="30.41" data-fim="35.83"><span class="p" data-t="30.56">E</span> <span class="p" data-t="30.84">naquele</span> <span class="p" data-t="31.12">instante,</span> <span class="p" data-t="32.16">o</span> <span class="p" data-t="32.20">herói</span> <span class="p" data-t="32.50">de</span> <span class="p" data-t="32.58">Israel</span> <span class="p k" data-t="32.92">cai no chão</span><span class="p" data-t="33.34">,</span> <span class="p" data-t="34.00">rasga</span> <span class="p" data-t="34.40">a</span> <span class="p" data-t="34.52">própria</span> <span class="p" data-t="34.68">roupa</span> <span class="p" data-t="35.16">e</span> <span class="p k" data-t="35.26">grita</span><span class="p" data-t="35.26">.</span></div></div>
+<div class="cena amb" id="c5" data-a="35.83" data-b="43.43" data-cam="cima"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/voto.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></svg><div class="frase faixa" data-ini="35.83" data-fim="39.61"><span class="p" data-t="35.98">Porque</span> <span class="p" data-t="36.28">antes</span> <span class="p" data-t="36.58">da</span> <span class="p" data-t="36.80">guerra,</span> <span class="p" data-t="37.42">ele</span> <span class="p" data-t="37.66">tinha</span> <span class="p" data-t="37.88">feito</span> <span class="p" data-t="38.22">uma</span> <span class="p k" data-t="38.40">promessa</span> <span class="p" data-t="38.84">a</span> <span class="p" data-t="39.00">Deus.</span></div><div class="frase faixa" data-ini="39.61" data-fim="43.43"><span class="p" data-t="39.76">Uma</span> <span class="p k" data-t="40.04">promessa</span> <span class="p" data-t="40.56">sobre</span> <span class="p" data-t="40.82">a</span> <span class="p" data-t="40.92">primeira</span> <span class="p" data-t="41.18">coisa</span> <span class="p" data-t="41.64">que</span> <span class="p" data-t="41.82">saísse</span> <span class="p" data-t="42.26">daquela</span> <span class="p" data-t="42.58">porta.</span></div></div>
+<div class="cena amb" id="c6" data-a="43.43" data-b="50.550000000000004" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/retrato.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></svg><div class="frase faixa" data-ini="43.43" data-fim="45.65"><span class="p" data-t="43.58">Esse</span> <span class="p" data-t="43.84">homem</span> <span class="p" data-t="44.12">se</span> <span class="p" data-t="44.34">chamava</span> <span class="p n" data-t="44.76">Jefté</span><span class="p" data-t="44.76">.</span></div><div class="frase faixa" data-ini="45.65" data-fim="50.55"><span class="p" data-t="45.80">E</span> <span class="p" data-t="45.96">a</span> <span class="p" data-t="46.04">história</span> <span class="p" data-t="46.32">dele</span> <span class="p" data-t="46.70">é,</span> <span class="p" data-t="47.42">para</span> <span class="p" data-t="47.60">muita</span> <span class="p" data-t="47.92">gente,</span> <span class="p" data-t="48.62">a</span> <span class="p k" data-t="48.64">mais triste</span> <span class="p" data-t="49.24">de</span> <span class="p" data-t="49.50">toda</span> <span class="p" data-t="49.70">Bíblia.</span></div></div>
+<div class="cena amb" id="c7" data-a="50.550000000000004" data-b="65.85" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/altar.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><g class="troca" data-t="64.12" style="opacity:0"><image href="../jefte/ia/abertura/moria.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></g><defs><radialGradient id="br4"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="1450" cy="560" r="420" fill="url(#br4)" style="mix-blend-mode:screen"/><g transform="translate(1414 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1432 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1450 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1468 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1486 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1414 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1432 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1450 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1468 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g><g transform="translate(1486 520)"><circle class="fp faisca" cx="0" cy="0" r="3" fill="#ffcf5a"/></g></svg><div class="frase faixa" data-ini="50.55" data-fim="55.17"><span class="p" data-t="50.70">Ela</span> <span class="p" data-t="50.90">levanta</span> <span class="p" data-t="51.34">duas</span> <span class="p" data-t="51.54">perguntas</span> <span class="p" data-t="52.20">que</span> <span class="p" data-t="52.36">quase</span> <span class="p" data-t="52.68">ninguém</span> <span class="p" data-t="52.92">tem</span> <span class="p" data-t="53.16">coragem</span> <span class="p" data-t="53.62">de</span> <span class="p" data-t="53.80">fazer</span> <span class="p" data-t="54.10">em</span> <span class="p" data-t="54.28">voz</span> <span class="p" data-t="54.42">alta.</span></div><div class="frase faixa" data-ini="55.17" data-fim="58.91"><span class="p" data-t="55.32">Jefté</span> <span class="p" data-t="55.84">realmente</span> <span class="p k" data-t="56.18">sacrificou</span> <span class="p" data-t="57.06">a</span> <span class="p" data-t="57.20">própria</span> <span class="p" data-t="57.44">filha</span> <span class="p" data-t="57.90">num</span> <span class="p" data-t="58.04">altar?</span></div><div class="frase faixa" data-ini="58.91" data-fim="61.65"><span class="p" data-t="59.06">E</span> <span class="p" data-t="59.16">se</span> <span class="p" data-t="59.26">fez</span> <span class="p" data-t="59.52">isso,</span> <span class="p" data-t="60.00">por</span> <span class="p" data-t="60.10">que</span> <span class="p" data-t="60.20">Deus</span> <span class="p" data-t="60.38">ficou</span> <span class="p" data-t="60.64">em</span> <span class="p k" data-t="60.82">silêncio</span><span class="p" data-t="60.82">?</span></div><div class="frase faixa" data-ini="61.65" data-fim="65.85"><span class="p" data-t="61.80">Por</span> <span class="p" data-t="61.86">que</span> <span class="p" data-t="61.98">não</span> <span class="p" data-t="62.10">segurou</span> <span class="p" data-t="62.50">a</span> <span class="p" data-t="62.62">mão</span> <span class="p" data-t="62.76">dele</span> <span class="p" data-t="63.06">como</span> <span class="p" data-t="63.34">segurou</span> <span class="p" data-t="63.78">a</span> <span class="p" data-t="63.86">mão</span> <span class="p" data-t="64.00">de</span> <span class="p" data-t="64.12">Abraão</span> <span class="p" data-t="64.50">no</span> <span class="p" data-t="64.62">Monte</span> <span class="p" data-t="64.88">Moriá?</span></div></div>
+<div class="cena amb" id="c8" data-a="65.85" data-b="81.94999999999999" data-cam="in"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/biblia_a.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><g class="troca" data-t="80.92" style="opacity:0"><image href="../jefte/ia/abertura/cruz_b.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/></g><defs><radialGradient id="br5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="1640" cy="260" r="300" fill="url(#br5)" style="mix-blend-mode:screen"/><defs><radialGradient id="br6"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="1180" cy="330" r="180" fill="url(#br6)" style="mix-blend-mode:screen"/></svg><div class="frase faixa" data-ini="65.85" data-fim="71.79"><span class="p" data-t="66.00">Hoje</span> <span class="p" data-t="66.30">a</span> <span class="p" data-t="66.42">gente</span> <span class="p" data-t="66.54">vai</span> <span class="p" data-t="66.76">olhar</span> <span class="p" data-t="67.04">para</span> <span class="p" data-t="67.20">essa</span> <span class="p" data-t="67.36">história</span> <span class="p" data-t="67.70">inteira,</span> <span class="p" data-t="68.48">do</span> <span class="p" data-t="68.64">começo</span> <span class="p" data-t="68.96">ao</span> <span class="p" data-t="69.20">fim,</span> <span class="p" data-t="69.80">com</span> <span class="p" data-t="69.94">calma</span> <span class="p" data-t="70.48">e</span> <span class="p" data-t="70.66">com</span> <span class="p k" data-t="70.80">honestidade</span><span class="p" data-t="70.80">.</span></div><div class="frase faixa" data-ini="71.79" data-fim="74.31"><span class="p" data-t="71.94">Você</span> <span class="p" data-t="72.14">vai</span> <span class="p" data-t="72.30">ver</span> <span class="p" data-t="72.54">o</span> <span class="p" data-t="72.68">que</span> <span class="p" data-t="72.70">o</span> <span class="p" data-t="72.86">texto</span> <span class="p" data-t="73.10">deixa</span> <span class="p" data-t="73.50">em</span> <span class="p" data-t="73.64">aberto.</span></div><div class="frase faixa" data-ini="74.31" data-fim="77.09"><span class="p" data-t="74.46">E</span> <span class="p" data-t="74.70">o</span> <span class="p" data-t="74.76">que</span> <span class="p" data-t="74.88">ele</span> <span class="p" data-t="75.00">deixa</span> <span class="p" data-t="75.36">absolutamente</span> <span class="p" data-t="75.90">claro.</span></div><div class="frase faixa" data-ini="77.09" data-fim="81.95"><span class="p" data-t="77.24">E</span> <span class="p" data-t="77.40">vai</span> <span class="p" data-t="77.50">descobrir</span> <span class="p" data-t="77.82">uma</span> <span class="p" data-t="78.14">palavra</span> <span class="p" data-t="78.50">escondida</span> <span class="p" data-t="79.10">nessa</span> <span class="p" data-t="79.36">história</span> <span class="p" data-t="79.80">que</span> <span class="p" data-t="79.96">aponta</span> <span class="p" data-t="80.26">direto</span> <span class="p" data-t="80.74">para</span> <span class="p n" data-t="80.92">Jesus</span><span class="p" data-t="80.92">.</span></div></div>
+<div class="cena amb" id="c9" data-a="81.94999999999999" data-b="89.83" data-cam="out"><svg class="des ambsvg" viewBox="0 0 1920 1080"><image href="../jefte/ia/abertura/lamparina_a.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/><defs><radialGradient id="br7"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle class="brilho" cx="930" cy="820" r="320" fill="url(#br7)" style="mix-blend-mode:screen"/></svg><div class="frase faixa" data-ini="81.95" data-fim="85.75"><span class="p" data-t="82.10">Aqui</span> <span class="p" data-t="82.36">no</span> <span class="p n" data-t="82.50">Noites Bíblicas</span><span class="p" data-t="82.76">,</span> <span class="p" data-t="83.46">a</span> <span class="p" data-t="83.92">gente</span> <span class="p" data-t="84.08">abre</span> <span class="p" data-t="84.38">a</span> <span class="p" data-t="84.52">Bíblia</span> <span class="p" data-t="84.78">devagar.</span></div><div class="frase faixa" data-ini="85.75" data-fim="89.83"><span class="p" data-t="85.90">Então</span> <span class="p" data-t="86.18">se</span> <span class="p" data-t="86.34">ajeite,</span> <span class="p" data-t="87.20">respire</span> <span class="p" data-t="87.66">fundo</span> <span class="p" data-t="88.04">e</span> <span class="p" data-t="88.60">vem</span> <span class="p" data-t="88.74">comigo.</span></div></div>
+  <div id="vinheta"></div>
+</div>
+<script>
+const CENAS = [["c0", 0.0, 4.05], ["c1", 4.05, 16.35], ["c2", 16.35, 25.41], ["c3", 25.41, 30.41], ["c4", 30.41, 35.83], ["c5", 35.83, 43.43], ["c6", 43.43, 50.550000000000004], ["c7", 50.550000000000004, 65.85], ["c8", 65.85, 81.94999999999999], ["c9", 81.94999999999999, 89.83]]; const DESENHOS = []; const FIM = 90.23;
+
+// ================================================================ movimento (personagens, cenário, objetos)
+let PJ = [], VIDA = {};
+const S_ = Math.sin, AB = Math.abs;
+let POEIRA = [];
+function prepPoeira() {
+  const palco = document.getElementById('palco');
+  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 45; i++) {
+    const el = document.createElement('div');
+    const tam = 2 + r() * 4;
+    el.style.cssText = `position:absolute;left:0;top:0;width:${tam}px;height:${tam}px;border-radius:50%;background:#fff3d6;pointer-events:none;filter:blur(${r() < .4 ? 1.5 : 0}px)`;
+    palco.insertBefore(el, document.getElementById('vinheta'));
+    POEIRA.push({ el, x: r() * 1920, y: r() * 1080, vx: 4 + r() * 12, vy: 3 + r() * 10, a: 0.18 + r() * 0.4, f: 0.3 + r() });
+  }
+}
+function prepVida() {
+  prepPoeira();
+  PJ = [...document.querySelectorAll('.pj')].map(el => {
+    const partes = {};
+    el.querySelectorAll('[class^="pj-"]').forEach(p => partes[p.getAttribute('class').slice(3)] = { el: p, px: +p.dataset.px || 0, py: +p.dataset.py || 0 });
+    const cena = el.closest('.cena');
+    return { el, acao: el.dataset.acao, tacao: +(el.dataset.tacao || 1e9), vel: +(el.dataset.vel || 60), fase: +(el.dataset.fase || 0),
+             a: cena ? +cena.dataset.a : 0, partes };
+  });
+  for (const c of ['estrela', 'nuvem', 'fp', 'soldado', 'exercito', 'bandeira', 'copa', 'janela', 'passaro', 'camada', 'luzporta', 'det', 'puff'])
+    VIDA[c] = [...document.querySelectorAll('.' + c)];
+}
+function rot(p, ang, dx = 0, dy = 0) { if (p) p.el.setAttribute('transform', `translate(${dx} ${dy}) rotate(${ang} ${p.px} ${p.py})`); }
+function animaPJ(t) {
+  for (const P of PJ) {
+    const q = P.partes, tl = t + P.fase;
+    if (P.acao === 'anda') {
+      const w = 5.5, x = (t - P.a) * P.vel, bob = -AB(S_(tl * w)) * 8;
+      P.el.setAttribute('transform', `translate(${x} ${bob})`);
+      rot(q.bracoE, S_(tl * w) * 16); rot(q.bracoD, -S_(tl * w) * 12); rot(q.manto, S_(tl * w) * 3); rot(q.cabeca, S_(tl * w * 2) * 1.5);
+      rot(q.corpo, 0);
+    } else if (P.acao === 'danca') {
+      rot(q.corpo, S_(tl * 4.6) * 4); rot(q.bracoE, S_(tl * 9.2) * 9); rot(q.bracoD, -12 + S_(tl * 4.6) * 16);
+      rot(q.cabeca, S_(tl * 4.6 + 1) * 6); rot(q.manto, S_(tl * 4.6 + 0.5) * 5);
+      P.el.setAttribute('transform', `translate(0 ${-AB(S_(tl * 4.6)) * 10})`);
+    } else {   // respira; 'cai' começa respirando e cai no gatilho
+      const k = P.acao === 'cai' ? ease((t - P.tacao) / 0.9) : 0;
+      rot(q.corpo, 0, 0, S_(tl * 2.1) * 3 * (1 - k) + (k ? S_(tl * 7) * 2 * k : 0));
+      rot(q.cabeca, S_(tl * 1.3) * 2.5 + 16 * k);
+      rot(q.manto, S_(tl * 1.1 + 1) * 1.8 + 4 * k);
+      rot(q.bracoE, S_(tl * 1.7) * 3 - 150 * k);
+      rot(q.bracoD, S_(tl * 1.5) * 2 + 140 * k);
+      P.el.setAttribute('transform', `translate(0 ${95 * k}) rotate(${7 * k} 0 0)`);
+      if (q.lanca) q.lanca.el.style.opacity = Math.max(0, 1 - k * 3);
+    }
+  }
+}
+function animaVida(t) {
+  VIDA.estrela.forEach((e, i) => e.style.opacity = 0.35 + 0.65 * AB(S_(t * (0.6 + (i % 7) * 0.25) + i)));
+  VIDA.nuvem.forEach((e, i) => e.setAttribute('transform', `translate(${t * (8 + (i % 3) * 5)} 0)`));
+  VIDA.fp.forEach((e, i) => { const c = ((t * 0.35 + (i % 6) / 6) % 1); e.setAttribute('transform', `translate(${S_(c * 6 + i) * 10} ${-c * 160}) scale(${0.6 + c * 1.4})`); e.style.opacity = 0.45 * S_(c * Math.PI); });
+  VIDA.exercito.forEach(e => { const a = +e.closest('.cena').dataset.a; e.setAttribute('transform', `translate(${-(t - a) * 22} 0)`); });
+  VIDA.soldado.forEach((e, i) => e.setAttribute('transform', `translate(0 ${-AB(S_(t * 6 + i * 0.7)) * 4})`));
+  VIDA.bandeira.forEach((e, i) => e.style.transform = `skewY(${S_(t * 5 + i) * 10}deg) scaleX(${1 + S_(t * 3.3 + i) * 0.08})`);
+  VIDA.copa.forEach((e, i) => e.style.transform = `rotate(${S_(t * 1.2 + i) * 1.6}deg)`);
+  VIDA.janela.forEach((e, i) => e.style.opacity = 0.82 + 0.18 * S_(t * 7.3 + i * 3.1));
+  VIDA.luzporta.forEach(e => e.style.opacity = 0.85 + 0.15 * S_(t * 5.1));
+  VIDA.passaro.forEach((e, i) => { const x = ((t * 70 + i * 520) % 2400) - 240, y = 150 + (i % 3) * 70 + S_(t * 1.4 + i) * 20;
+    e.setAttribute('transform', `translate(${x} ${y}) scale(1 ${0.35 + 0.65 * AB(S_(t * 11 + i))})`); });
+  VIDA.camada.forEach(e => { const c = e.closest('.cena'); const a = +c.dataset.a, b = +c.dataset.b, pr = Math.max(0, Math.min(1, (t - a) / (b - a)));
+    e.setAttribute('transform', `translate(${-(+e.dataset.prof) * 90 * pr} 0)`); });
+}
+
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
+let CEN = [], DES = [], FRA = [], PAL = [], REF = [];
+function prepara() {
+  document.querySelectorAll('.tinta').forEach(el => {
+    let L = 1500; try { L = el.getTotalLength(); } catch (e) {}
+    if (!el.classList.contains('tracejado')) { el.style.strokeDasharray = L; el.style.strokeDashoffset = L; }
+    el.dataset.L = L;
+  });
+  CEN = CENAS.map(([id, a, b]) => [document.getElementById(id), a, b]);
+  DES = DESENHOS.map(([sel, t, d]) => {
+    const g = document.querySelector(sel);
+    if (DESENHOS.find(x => x[0] === sel)[3] === 'pop') return [t, d, null, null, g];
+    return [t, d, [...g.querySelectorAll('.tinta')], [...g.querySelectorAll('.rot, .rotin, .preench')]];
+  });
+  FRA = [...document.querySelectorAll('.frase')].map(f => [f, +f.dataset.ini, +f.dataset.fim]);
+  PAL = [...document.querySelectorAll('.frase .p')].map(p => [p, +p.dataset.t, p.classList.contains('k') || p.classList.contains('n')]);
+  REF = [...document.querySelectorAll('.ref')].map(r => [r, +r.dataset.t]);
+  prepVida();
+}
+function render(t) {
+  for (const [el, a, b] of CEN) {
+    const op = Math.min(ease((t - a + 0.2) / 0.45), ease((b + 0.2 - t) / 0.4));
+    if (op <= 0) { if (el.style.opacity !== '0') el.style.opacity = 0; el.style.visibility = 'hidden'; continue; }
+    el.style.visibility = 'visible'; el.style.opacity = op;
+    const pr = Math.max(0, Math.min(1, (t - a) / (b - a)));
+    if (el.classList.contains('amb')) {
+      const cam = el.dataset.cam || 'in', e2 = 0.5 - 0.5 * Math.cos(Math.PI * pr);
+      const T = { in: `scale(${1.03 + 0.1 * e2})`, out: `scale(${1.13 - 0.1 * e2})`,
+                  esq: `scale(1.12) translateX(${50 - 100 * e2}px)`, dir: `scale(1.12) translateX(${-50 + 100 * e2}px)`,
+                  cima: `scale(1.12) translateY(${45 - 90 * e2}px)`, baixo: `scale(1.12) translateY(${-45 + 90 * e2}px)` };
+      el.querySelector('.ambsvg').style.transform = T[cam] || T.in;
+    }
+    else el.style.transform = `scale(${1 + 0.02 * pr})`;
+  }
+  for (const [t0, d, tintas, outros, gp] of DES) {
+    if (gp) {   // objeto detalhado: cai e quica, solta poeira e fica flutuando de leve
+      const u = Math.max(0, Math.min(1, (t - t0) / d));
+      const back = u <= 0 ? 0 : 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2);
+      gp.style.opacity = Math.min(1, u * 2.5);
+      const flut = u >= 1 ? S_((t - t0) * 1.6 + t0) * 5 : 0;
+      gp.style.transformBox = 'fill-box'; gp.style.transformOrigin = '50% 100%';
+      gp.style.transform = `translateY(${(1 - u) * -60 + flut}px) scale(${0.7 + 0.3 * back}) rotate(${u >= 1 ? S_((t - t0) * 1.1) * 1.2 : (1 - u) * -6}deg)`;
+      const puff = gp.nextElementSibling;
+      if (puff && puff.classList.contains('puff')) {
+        const v = (t - t0 - d * 0.55) / 0.9;
+        puff.style.opacity = v > 0 && v < 1 ? 0.7 * (1 - v) : 0;
+        puff.querySelectorAll('circle').forEach((c, i) => c.setAttribute('transform', `translate(${(i - 3) * 22 * Math.max(0, v)} ${-12 * Math.max(0, v)}) scale(${0.5 + Math.max(0, v) * 1.6})`));
+      }
+      continue;
+    }
+    const p = ease((t - t0) / d), f = ease((t - t0 - d * 0.65) / 0.5);
+    for (const el of tintas) {
+      if (!el.classList.contains('tracejado')) el.style.strokeDashoffset = (+el.dataset.L) * (1 - p);
+      else el.style.opacity = p;
+      if (el.dataset.cor) { el.style.fill = el.dataset.cor; el.style.fillOpacity = f; }
+    }
+    for (const el of outros) el.style.opacity = el.classList.contains('rot') ? p : f;
+  }
+  for (const [f, a, b] of FRA) f.style.opacity = Math.min(ease((t - a + 0.1) / 0.3), ease((b - t) / 0.3));
+  for (const [sp, t0, chave] of PAL) {
+    const p = ease((t - t0 + 0.05) / (chave ? 0.4 : 0.3));
+    sp.style.opacity = p;
+    sp.style.transform = chave ? `scale(${0.7 + 0.3 * p})` : `translateY(${(1 - p) * 12}px)`;
+  }
+  for (const [r, t0] of REF) r.style.opacity = ease((t - t0) / 0.4);
+  animaPJ(t); animaVida(t);
+  document.querySelectorAll('.troca').forEach(e => e.style.opacity = ease((t - +e.dataset.t) / 0.9));
+  document.querySelectorAll('.brilho').forEach((e, i) => e.style.opacity = 0.7 + 0.18 * S_(t * 6.1 + i) + 0.12 * S_(t * 13.7 + i * 2));
+  POEIRA.forEach((p, i) => { const x = (p.x + t * p.vx) % 1920, y = (p.y - t * p.vy + 1080) % 1080;
+    p.el.style.transform = `translate(${x}px, ${y}px)`; p.el.style.opacity = p.a * (0.6 + 0.4 * S_(t * p.f + i)); });
+  document.querySelectorAll('.chama').forEach((c, i) => c.style.transform = `scale(${1 + 0.05 * Math.sin(t * 9 + i)}, ${1 + 0.09 * Math.sin(t * 7.3 + i * 2)})`);
+  document.getElementById('luz').style.transform = `translate(${Math.sin(t * 0.21) * 120}px, ${Math.cos(t * 0.17) * 60}px)`;
+  const fade = Math.min(1, t / 0.6, (FIM - t) / 1.5);
+  document.getElementById('palco').style.filter = fade < 1 ? `brightness(${Math.max(0, fade)})` : 'none';
+}
+window.prepara = prepara; window.render = render;
+</script>
+</body>
+</html>

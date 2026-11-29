@@ -32,15 +32,20 @@ def main():
     musm = os.path.join(tmp, 'musica.wav')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', musica, '-t', str(fim), '-af', 'volume=0.5', '-ar', '48000', musm], check=True)
     amb, fx = [], []
-    for c in E['cenas']:
+    sobrio = '--sobrio' in sys.argv   # só ambiente de cada cena + efeitos marcados à mão (sem pop/whoosh/clique)
+    for c in E.get('sons_cena', []) if sobrio else []:
+        for som, db in c['som']:
+            amb.append({'som': som, 'de': c['a'], 'ate': min(c['b'], fim), 'db': db, 'fade': 0.8})
+    for c in ([] if sobrio else E['cenas']):
         if c['a'] >= fim:
             continue
         for som, db in AMB.get(c['amb'], AMB[None]):
             amb.append({'som': som, 'de': c['a'], 'ate': min(c['b'], fim), 'db': db, 'fade': 0.5})
         if c['a'] > 0.5:
             fx.append({'som': 'whoosh-short', 'em': c['a'] - 0.1, 'db': -22})
-    amb.append({'som': 'musica', 'de': 0, 'ate': fim, 'db': -21, 'fade': 1.5})
-    for o in E['objetos']:
+    if not sobrio:
+        amb.append({'som': 'musica', 'de': 0, 'ate': fim, 'db': -21, 'fade': 1.5})
+    for o in ([] if sobrio else E['objetos']):
         if o['t'] >= fim:
             continue
         if o['nome'].startswith('traco:'):
@@ -49,7 +54,7 @@ def main():
             som, db = OBJ[o['nome']]; fx.append({'som': som, 'em': o['t'] + 0.2, 'db': db})
         else:
             fx.append({'som': 'pop', 'em': o['t'] + 0.2, 'db': -22})
-    for t in E['tags']:
+    for t in ([] if sobrio else E['tags']):
         if t < fim:
             fx.append({'som': 'pop', 'em': t, 'db': -24})
     for a in E['acoes']:
