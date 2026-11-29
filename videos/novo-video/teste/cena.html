@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste dízimo</title>
+<style>
+  @font-face { font-family: Cormorant; src: url(fontes/cormorant.ttf); }
+  @font-face { font-family: CormorantI; src: url(fontes/cormorant-italic.ttf); }
+  @font-face { font-family: Cinzel; src: url(fontes/cinzel.ttf); }
+  @font-face { font-family: Caveat; src: url(fontes/caveat.ttf); }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #e4c596; }
+  #palco { position: relative; width: 1920px; height: 1080px; background: url(fundo.jpg) center/cover; overflow: hidden; }
+  .cena { position: absolute; inset: 0; opacity: 0; }
+  svg.des { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; transform: scale(1.3); transform-origin: 960px 230px; }
+  .tinta { fill: none; stroke: #3b2a17; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; filter: url(#mao); }
+  .fina { stroke-width: 3.2; }
+  .ouro { stroke: #a8741c; }
+  .verm { stroke: #8f2a1a; stroke-width: 9; }
+  .preench { stroke: none; fill: #3b2a17; opacity: 0; }
+  .rot { font-family: Caveat; font-size: 46px; fill: #3b2a17; opacity: 0; }
+  .frase { position: absolute; left: 160px; right: 160px; text-align: center; font-family: Cormorant; font-weight: 600;
+           font-size: 80px; line-height: 1.16; color: #2e2112; font-weight: 700; word-spacing: 0.06em; }
+  .frase .p { display: inline-block; opacity: 0; }
+  .frase .d { color: #8f2a1a; font-family: Cinzel; font-weight: 700; font-size: 0.86em; letter-spacing: 0.02em; }
+  .frase .o { color: #9a6812; font-family: Cinzel; font-weight: 700; font-size: 0.86em; }
+  .titulo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-family: Cinzel; color: #2e2112; text-align: center; }
+  .titulo .a { font-size: 58px; letter-spacing: 0.08em; color: #9a6812; }
+  .titulo .b { font-size: 112px; font-weight: 800; line-height: 1.05; margin-top: 18px; }
+  .titulo .b span { color: #8f2a1a; }
+  #vinheta { position: absolute; inset: 0; pointer-events: none;
+             background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(40,22,5,0.38) 100%); }
+  #luz { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
+         background: radial-gradient(circle at 50% 50%, rgba(255,240,200,0.55), rgba(255,240,200,0) 45%); }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div id="luz"></div>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="mao"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+    <g id="livro">
+      <path d="M0 0 L120 0 L120 170 L0 170 Z"/>
+      <path d="M12 0 L12 170"/>
+      <path d="M30 40 L104 40 M30 58 L90 58"/>
+      <path d="M48 95 L72 95 M60 83 L60 125"/>
+    </g>
+  </svg>
+
+  <!-- 1: nenhum dos quatro evangelhos -->
+  <div class="cena" id="c1">
+    <svg class="des">
+      <g transform="translate(560 170)">
+        <use href="#livro" class="tinta d1" x="0"/>
+        <use href="#livro" class="tinta d1" x="200"/>
+        <use href="#livro" class="tinta d1" x="400"/>
+        <use href="#livro" class="tinta d1" x="600"/>
+      </g>
+      <text class="rot r1" x="620" y="410" text-anchor="middle">Mateus</text>
+      <text class="rot r2" x="820" y="410" text-anchor="middle">Marcos</text>
+      <text class="rot r3" x="1020" y="410" text-anchor="middle">Lucas</text>
+      <text class="rot r4" x="1220" y="410" text-anchor="middle">João</text>
+      <path class="tinta verm x1" d="M570 190 L670 330 M670 190 L570 330"/>
+      <path class="tinta verm x2" d="M770 190 L870 330 M870 190 L770 330"/>
+      <path class="tinta verm x3" d="M970 190 L1070 330 M1070 190 L970 330"/>
+      <path class="tinta verm x4" d="M1170 190 L1270 330 M1270 190 L1170 330"/>
+    </svg>
+    <div class="frase" style="top:580px" data-ini="0" data-fim="5.6">Em nenhum dos quatro evangelhos há um único relato de Jesus cobrando o <b class="d">dízimo</b> dos seus seguidores</div>
+  </div>
+
+  <!-- 2: silêncio / pergunta -->
+  <div class="cena" id="c2">
+    <svg class="des">
+      <g transform="translate(700 120)">
+        <path class="tinta d2" d="M0 40 Q0 0 40 0 L480 0 Q520 0 520 40 Q520 80 480 80 L440 80 L440 330 Q440 370 400 370 L0 370 Q-40 370 -40 330 Q-40 290 0 290 Z"/>
+        <path class="tinta fina d2" d="M60 110 L380 110 M60 150 L340 150 M60 190 L370 190 M60 230 L300 230"/>
+      </g>
+      <g transform="translate(1110 330)">
+        <circle class="tinta d2b" cx="0" cy="0" r="78"/>
+        <path class="tinta d2b" d="M55 55 L150 150" style="stroke-width:14"/>
+      </g>
+      <path class="tinta ouro d2c" style="stroke-width:12" d="M1310 170 Q1310 110 1370 110 Q1430 110 1430 165 Q1430 205 1385 225 Q1370 233 1370 265 L1370 285"/>
+      <circle class="preench ponto" cx="1370" cy="330" r="10" style="fill:#a8741c"/>
+    </svg>
+    <div class="frase" style="top:640px" data-ini="10.4" data-fim="15.6">Pra quem lê o texto com atenção, esse <b class="o">silêncio</b> levanta uma pergunta difícil de ignorar.</div>
+  </div>
+
+  <!-- 3: lei de Israel x Filho de Deus -->
+  <div class="cena" id="c3">
+    <svg class="des">
+      <g transform="translate(470 110)">
+        <path class="tinta d3" d="M0 300 L0 70 Q0 0 70 0 Q140 0 140 70 L140 300 Z"/>
+        <path class="tinta d3" d="M150 300 L150 70 Q150 0 220 0 Q290 0 290 70 L290 300 Z"/>
+        <path class="tinta fina d3" d="M30 110 L110 110 M30 150 L110 150 M30 190 L110 190 M30 230 L100 230 M180 110 L260 110 M180 150 L260 150 M180 190 L260 190 M180 230 L250 230"/>
+      </g>
+      <text class="rot r5" x="615" y="465" text-anchor="middle">lei de Israel</text>
+      <g transform="translate(1180 190)">
+        <path class="tinta d4" d="M0 40 L260 40 L230 220 Q225 240 205 240 L55 240 Q35 240 30 220 Z"/>
+        <path class="tinta fina d4" d="M15 90 L245 90 M22 140 L238 140 M28 190 L232 190 M70 40 L80 240 M130 40 L130 240 M190 40 L180 240"/>
+        <path class="tinta d4" d="M10 40 Q130 -60 250 40"/>
+      </g>
+      <text class="rot r6" x="1310" y="465" text-anchor="middle">nenhuma coleta</text>
+    </svg>
+    <div class="frase" style="top:620px" data-ini="16.0" data-fim="25.0">Se o <b class="d">dízimo</b> ocupava um lugar central na lei de Israel, por que o próprio <b class="o">Filho de Deus</b> não aparece recolhendo essa contribuição em nenhum momento do seu ministério?</div>
+  </div>
+
+  <!-- 4: atravessa a Bíblia inteira -->
+  <div class="cena" id="c4">
+    <svg class="des">
+      <path class="tinta d5" d="M240 330 Q960 280 1680 330"/>
+      <g class="marcos">
+        <circle class="tinta m m1" cx="300" cy="326" r="16"/><text class="rot r7" x="300" y="410" text-anchor="middle">Gênesis</text>
+        <circle class="tinta m m2" cx="640" cy="310" r="16"/><text class="rot r8" x="640" y="390" text-anchor="middle">a Lei</text>
+        <circle class="tinta m m3" cx="960" cy="305" r="16"/><text class="rot r9" x="960" y="385" text-anchor="middle">os Profetas</text>
+        <circle class="tinta m m4" cx="1280" cy="310" r="16"/><text class="rot r10" x="1280" y="390" text-anchor="middle">Jesus</text>
+        <circle class="tinta m m5" cx="1620" cy="326" r="16"/><text class="rot r11" x="1620" y="410" text-anchor="middle">os Apóstolos</text>
+      </g>
+    </svg>
+    <div class="frase" style="top:600px" data-ini="25.3" data-fim="33.0">A resposta não está em um único versículo. Ela atravessa a <b class="o">Bíblia inteira</b>, do livro de Gênesis até as cartas dos apóstolos.</div>
+  </div>
+
+  <!-- 5: muda para sempre (Bíblia aberta) -->
+  <div class="cena" id="c5">
+    <svg class="des">
+      <g transform="translate(960 330)">
+        <path class="tinta d6" d="M0 -10 Q-150 -80 -320 -40 L-320 150 Q-150 110 0 180 Q150 110 320 150 L320 -40 Q150 -80 0 -10 Z"/>
+        <path class="tinta d6" d="M0 -10 L0 180"/>
+        <path class="tinta fina d6" d="M-270 10 Q-150 -20 -40 20 M-270 50 Q-150 20 -40 60 M-270 90 Q-150 60 -40 100 M40 20 Q150 -20 270 10 M40 60 Q150 20 270 50 M40 100 Q150 60 270 90"/>
+        <path class="tinta ouro d7" d="M0 -60 L0 -170 M-90 -50 L-170 -140 M90 -50 L170 -140 M-170 -10 L-280 -70 M170 -10 L280 -70"/>
+      </g>
+    </svg>
+    <div class="frase" style="top:660px" data-ini="33.1" data-fim="38.4">E quando você a encontra, ela muda a forma como você lê esse assunto <b class="d">para sempre</b>.</div>
+  </div>
+
+  <!-- 6: título -->
+  <div class="cena" id="c6">
+    <div class="titulo"><div class="a">SE VOCÊ ENTENDER O DÍZIMO NA BÍBLIA</div>
+      <div class="b">POR QUE JESUS<br>NUNCA COBROU<br>O <span>DÍZIMO</span>?</div></div>
+  </div>
+  <div id="vinheta"></div>
+</div>
+
+<script>
+// tempos de cada palavra (da transcrição) são aplicados pelo montador em window.PALAVRAS
+const CENAS = [ ['c1', 0, 10.3], ['c2', 10.3, 15.9], ['c3', 15.9, 25.1], ['c4', 25.1, 33.0], ['c5', 33.0, 38.6], ['c6', 38.6, 43.5] ];
+// desenhos: seletor, início, duração (s)
+const DESENHOS = [
+  ['#c1 .d1', 0.2, 1.6], ['#c1 .r1', 6.2, 0.5], ['#c1 .x1', 6.5, 0.45], ['#c1 .r2', 7.45, 0.5], ['#c1 .x2', 7.75, 0.45],
+  ['#c1 .r3', 8.55, 0.5], ['#c1 .x3', 8.85, 0.45], ['#c1 .r4', 9.6, 0.5], ['#c1 .x4', 9.9, 0.4],
+  ['#c2 .d2', 10.5, 1.8], ['#c2 .d2b', 12.6, 0.9], ['#c2 .d2c', 13.8, 1.0], ['#c2 .ponto', 14.8, 0.3],
+  ['#c3 .d3', 16.1, 1.6], ['#c3 .r5', 18.1, 0.5], ['#c3 .d4', 20.6, 1.6], ['#c3 .r6', 22.9, 0.5],
+  ['#c4 .d5', 25.5, 2.2], ['#c4 .m1', 29.6, 0.3], ['#c4 .r7', 30.2, 0.5], ['#c4 .m2', 30.6, 0.3], ['#c4 .r8', 30.7, 0.4],
+  ['#c4 .m3', 30.9, 0.3], ['#c4 .r9', 31.0, 0.4], ['#c4 .m4', 31.3, 0.3], ['#c4 .r10', 31.3, 0.4], ['#c4 .m5', 31.9, 0.3], ['#c4 .r11', 32.0, 0.5],
+  ['#c5 .d6', 33.3, 1.8], ['#c5 .d7', 36.8, 0.9],
+];
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x);
+
+function prepara() {
+  // comprimento de cada traço para o efeito de desenhar
+  document.querySelectorAll('.tinta').forEach(el => {
+    let L = 2000;
+    try { L = el.getTotalLength ? el.getTotalLength() : 2000; } catch (e) {}
+    if (el.tagName === 'use') L = 1400;
+    el.style.strokeDasharray = L; el.style.strokeDashoffset = L; el.dataset.L = L;
+  });
+  // quebra as frases em palavras e casa com os tempos da narração
+  document.querySelectorAll('.frase').forEach(fr => {
+    const ini = +fr.dataset.ini, fim = +fr.dataset.fim;
+    const ws = (window.PALAVRAS || []).filter(w => w.s >= ini - 0.05 && w.s < fim);
+    let k = 0;
+    const quebra = (no) => {
+      [...no.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(tok => {
+            if (!tok.trim()) { frag.appendChild(document.createTextNode(tok)); return; }
+            const sp = document.createElement('span'); sp.className = 'p'; sp.textContent = tok;
+            sp.dataset.t = ws[k] ? ws[k].s : (ws.length ? ws[ws.length - 1].e : ini); k++;
+            frag.appendChild(sp);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains('p')) {
+          const t = ws[k] ? ws[k].s : ini;
+          k += n.textContent.trim().split(/\s+/).length;
+          n.classList.add('p'); n.dataset.t = t;
+        }
+      });
+    };
+    quebra(fr);
+  });
+}
+
+function render(t) {
+  for (const [id, a, b] of CENAS) {
+    const el = document.getElementById(id);
+    const op = Math.min(ease((t - a) / 0.5), ease((b - t) / 0.45));
+    el.style.opacity = Math.max(0, op);
+    el.style.transform = `scale(${1 + 0.025 * Math.max(0, Math.min(1, (t - a) / (b - a)))})`;
+  }
+  for (const [sel, a, d] of DESENHOS) {
+    document.querySelectorAll(sel).forEach(el => {
+      const p = ease((t - a) / d);
+      if (el.classList.contains('rot') || el.classList.contains('preench')) el.style.opacity = p;
+      else el.style.strokeDashoffset = (+el.dataset.L) * (1 - p);
+    });
+  }
+  document.querySelectorAll('.frase .p').forEach(sp => {
+    const p = ease((t - (+sp.dataset.t) + 0.05) / 0.35);
+    sp.style.opacity = p;
+    sp.style.transform = `translateY(${(1 - p) * 14}px)`;
+    sp.style.filter = p < 1 ? `blur(${(1 - p) * 4}px)` : 'none';
+  });
+  const luz = document.getElementById('luz');
+  luz.style.transform = `translate(${Math.sin(t * 0.21) * 120}px, ${Math.cos(t * 0.17) * 60}px)`;
+}
+window.prepara = prepara; window.render = render;
+</script>
+</body>
+</html>
