@@ -18,3 +18,10 @@ videos/numeros-21/render/
 videos/numeros-21/audio/musica.wav
 __pycache__/
 videos/numeros-21/*.mp4
+
+# Dízimo: renders, clipes baixados do Pixabay (recriáveis com baixar_pixabay.py) e trilha gerada
+videos/dizimo/render/
+videos/dizimo/midia/*.mp4
+videos/dizimo/midia/norm/
+videos/dizimo/audio/musica.wav
+videos/dizimo/audio/narracao_curta.wav

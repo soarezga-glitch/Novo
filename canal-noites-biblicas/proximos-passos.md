@@ -1,8 +1,17 @@
-# Noites Bíblicas: onde paramos (29/11/2026)
+# Noites Bíblicas: onde paramos (29/11/2026, 2ª sessão)
 
 ## Vídeo em produção: "Por que Jesus nunca cobrou o dízimo"
-- Roteiro escrito pelo dono do canal; narração pronta em `videos/novo-video/audio/narracao.mp3` (8 min)
-- Transcrição com tempo de cada palavra: `videos/novo-video/audio/transcricao.json` e `.txt`
+- **Tudo pronto em `videos/dizimo/`, falta só a mídia do Pixabay.** Com a chave válida: `bash videos/dizimo/fazer_tudo.sh`
+  (baixa ~75 clipes, renderiza o vídeo 16:9, o Reel de 55 s e as 2 thumbnails; ~15 min). Depois conferir `midia/folha.jpg`
+  e trocar clipes ruins (fixar id em `cenas.ESCOLHA` ou apagar a linha em `midia/indice.json`) e rodar de novo.
+- **Bloqueio em 29/11:** a `PIXABAY_API_KEY` salva no ambiente dá `[ERROR 400] Invalid API key` (tem 8 dígitos + hífen + 31
+  caracteres; talvez tenha faltado um caractere ao copiar). Pexels continua com 401. Wikimedia respondeu 429 (limite).
+- `cenas.py`: uma busca do Pixabay por trecho da narração (MIDIA) + linha do tempo com cartões (CENAS) + capítulos
+- `render.py`: agora aceita clipes de vídeo (midia/norm/ ou norm_v/), com zoom/passeio leve, cor quente, poeira e granulado
+- `cartoes.py`: 12 versículos (ARC), 8 capítulos, "O dízimo não era dinheiro", "Tribo de Judá", "Três coisas diferentes", 3 porquês
+- `cenas_curto.py`: Reel de 55 s (gancho "Jesus nunca cobrou o dízimo. Por quê?", legenda palavra por palavra)
+- `thumbnail.py`, `publicacao.md` (título, descrição com capítulos, tags, texto do Reel), `audio/musica.wav` gerada por `musica.py`
+- Narração e transcrição foram movidas de `videos/novo-video/audio/` para `videos/dizimo/audio/`
 - **Imagens: NÃO usar pinturas clássicas** (o dono do canal não gostou). Usar vídeos e fotos do **Pixabay**:
   - chave na variável de ambiente `PIXABAY_API_KEY` (API: `https://pixabay.com/api/videos/?key=...&q=...` e `/api/?key=...` para fotos)
   - hosts liberados: `pixabay.com`, `cdn.pixabay.com`
