@@ -184,15 +184,17 @@ TINTA = (52, 30, 14); VERM = (172, 20, 26)
 MAXW = 1240; LH = 72
 
 def tokens(txt):
-    out, red = [], False
+    """Palavras como listas de pedaços (texto, vermelho): 'abre.' = [('abre', True), ('.', False)]."""
+    pal, red, cola = [], False, False
     for parte in txt.split('*'):
-        if parte: out.append((parte, red))
+        if parte:
+            ws = parte.split(' ')
+            for j, w in enumerate(ws):
+                if not w: continue
+                if j == 0 and cola and pal and not parte.startswith(' '): pal[-1].append((w, red))
+                else: pal.append([(w, red)])
+            cola = not parte.endswith(' ')
         red = not red
-    # quebra em palavras mantendo a cor
-    pal = []
-    for s, r in out:
-        for w in s.split(' '):
-            if w: pal.append((w, r))
     return pal
 
 def pergaminho_img(pw, ph):
@@ -226,25 +228,28 @@ class Frase:
         pal = tokens(txt)
         sp = FT.getlength(' ')
         linhas, cur, cw = [], [], 0
-        for w, r in pal:
-            lw = FT.getlength(w)
+        wl = lambda w: sum(FT.getlength(p) for p, _ in w)
+        for w in pal:
+            lw = wl(w)
             if cur and cw + sp + lw > MAXW: linhas.append(cur); cur, cw = [], 0
-            cw += (sp if cur else 0) + lw; cur.append((w, r))
+            cw += (sp if cur else 0) + lw; cur.append(w)
         linhas.append(cur)
-        larg = [sum(FT.getlength(w) for w, _ in l) + sp * (len(l) - 1) for l in linhas]
+        larg = [sum(wl(w) for w in l) + sp * (len(l) - 1) for l in linhas]
         self.pw = int(max(larg) + 150); self.ph = int(len(linhas) * LH + 62)
         txt_img = Image.new('RGBA', (self.pw, self.ph), (0, 0, 0, 0)); d = ImageDraw.Draw(txt_img)
         self.chars = []  # (linha, x_fim, y0, y1)
         y = 30
         for li, l in enumerate(linhas):
             x = (self.pw - larg[li]) / 2; self.lx = x
-            for wi, (w, r) in enumerate(l):
-                cor = VERM if r else TINTA
-                d.text((x + 1.2, y + 1.5), w, font=FT, fill=cor + (70,))
-                d.text((x, y), w, font=FT, fill=cor + (255,))
-                for k in range(len(w)):
-                    self.chars.append((li, x + FT.getlength(w[:k + 1]), y, y + LH))
-                x += FT.getlength(w) + sp
+            for w in l:
+                for p, r in w:
+                    cor = VERM if r else TINTA
+                    d.text((x + 1.2, y + 1.5), p, font=FT, fill=cor + (70,))
+                    d.text((x, y), p, font=FT, fill=cor + (255,))
+                    for k in range(len(p)):
+                        self.chars.append((li, x + FT.getlength(p[:k + 1]), y, y + LH))
+                    x += FT.getlength(p)
+                x += sp
             y += LH
         t = np.array(txt_img).astype(np.float32)
         self.txt_rgb = t[..., [2, 1, 0]]; self.txt_a = t[..., 3] / 255
