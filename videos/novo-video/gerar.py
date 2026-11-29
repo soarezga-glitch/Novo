@@ -7,6 +7,7 @@ import os, sys, json, re, html
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from icones import ICONES, R, N, G, O, P, S, B, T
+import ilustra
 import importlib
 MOD = sys.argv[1] if len(sys.argv) > 1 else 'cenas_dizimo'
 AUDIO = sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, 'audio')
@@ -128,11 +129,34 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
                        f'<text class="rot" x="{x}" y="{y + 90}" text-anchor="middle">{rot}</text></g>')
             desenhos.append([f'#{cid}_m{k}', tt, 0.5])
         topo = 560
+    elif isinstance(icones, dict):
+        # AMBIENTE: ilustração em tela cheia + objetos detalhados posicionados + frase na faixa de pergaminho
+        svg.append(f'<g class="ambfundo">{ilustra.AMBIENTES[icones["amb"]](**icones.get("op", {}))}</g>')
+        for k, it in enumerate(icones.get('itens', [])):
+            nome, x, y, esc, trig = it[:5]
+            op = it[5] if len(it) > 5 else {}
+            tt = acha(trig, a, b, a + 0.3 + 0.4 * k)
+            gid = f'{cid}_d{k}'
+            svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({x} {y})">{ilustra.OBJETOS[nome](esc, **op)}</g></g>')
+            desenhos.append([f'#{gid}', tt, 0.7, 'pop'])
+        topo = None
     elif icones:
         n = len(icones); xs = POS[n]; e = ESC[n]; cy = 285
         for k, (nome, rot, trig, op) in enumerate(icones):
             op = dict(op); xt = op.pop('x', None)
             tt = acha(trig, a, b, a + 0.25 + 0.35 * k)
+            if nome.startswith('D:'):
+                esc_d = op.pop('esc', 1.0)
+                gid = f'{cid}_i{k}'
+                alt = ilustra.ALTURA.get(nome[2:], 300)
+                larg = 1500 / n
+                k_esc = min(480 / alt, larg * 0.85 / ilustra.LARGURA.get(nome[2:], 300)) * esc_d
+                svg.append(f'<g class="ic det" id="{gid}"><g transform="translate({xs[k]} {cy + 150 * e})">{ilustra.OBJETOS[nome[2:]](k_esc, **op)}</g></g>')
+                desenhos.append([f'#{gid}', tt, 0.7, 'pop'])
+                if rot:
+                    svg.append(f'<g class="ic" id="{gid}r"><text class="rot" x="{xs[k]}" y="{cy + 150 * e + 52}" text-anchor="middle">{html.escape(rot)}</text></g>')
+                    desenhos.append([f'#{gid}r', tt + 0.5, 0.4])
+                continue
             g = ICONES[nome](**op)
             gid = f'{cid}_i{k}'
             svg.append(f'<g class="ic" id="{gid}" transform="translate({xs[k]} {cy}) scale({e})">{g}</g>')
@@ -151,9 +175,14 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
         svg_ref = f'<div class="ref" data-t="{a + 0.2:.2f}">{html.escape(ref)}</div>'
     else:
         svg_ref = ''
-    pags = ''.join(f'<div class="frase" style="top:{topo}px" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
-                   for pg, pi, pf in paginas(pal, a, b))
-    cenas_html.append(f'<div class="cena" id="{cid}"><svg class="des">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
+    if topo is None:   # ambiente: frase na faixa de baixo
+        pags = ''.join(f'<div class="frase faixa" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
+                       for pg, pi, pf in paginas(pal, a, b, 16))
+        cenas_html.append(f'<div class="cena amb" id="{cid}"><svg class="des ambsvg" viewBox="0 0 1920 1080">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
+    else:
+        pags = ''.join(f'<div class="frase" style="top:{topo}px" data-ini="{pi:.2f}" data-fim="{pf:.2f}">{frase_html(pg, chaves)}</div>'
+                       for pg, pi, pf in paginas(pal, a, b))
+        cenas_html.append(f'<div class="cena" id="{cid}"><svg class="des">{"".join(svg)}</svg>{svg_ref}{pags}</div>')
     cenas_js.append([cid, a, b])
 
 modelo = open(os.path.join(AQUI, 'modelo.html')).read()

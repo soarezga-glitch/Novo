@@ -170,7 +170,7 @@ def _n(w):
     return re.sub(r'[^a-z0-9-]', '', w)
 
 
-def _resolve():
+def _resolve(ROTEIRO=ROTEIRO):
     segs = json.load(open(TRANS))
     ws = [(w['s'], _n(w['w'])) for s in segs for w in s['words']]
     ws = [(t, w) for t, w in ws if w]
