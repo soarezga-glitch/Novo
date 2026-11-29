@@ -1,17 +1,23 @@
-"""Gera pagina.html (todas as cenas do vídeo do dízimo) a partir de cenas_dizimo.py + transcrição.
+"""Gera a página HTML de um vídeo no estilo papel a partir de um arquivo de cenas + transcrição.
 
-uso: python3 -I gerar.py
+uso: python3 -I gerar.py [modulo_de_cenas] [pasta_do_audio] [saida.html]
+     (padrão: cenas_dizimo, audio/, pagina.html)
 """
 import os, sys, json, re, html
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from icones import ICONES, R, N, G, O, P, S, B, T
-from cenas_dizimo import CENAS, FIM, CORRIGE, CORRIGE_SEQ
+import importlib
+MOD = sys.argv[1] if len(sys.argv) > 1 else 'cenas_dizimo'
+AUDIO = sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, 'audio')
+SAIDA = sys.argv[3] if len(sys.argv) > 3 else os.path.join(AQUI, 'pagina.html')
+_m = importlib.import_module(MOD)
+CENAS, FIM, CORRIGE, CORRIGE_SEQ = _m.CENAS, _m.FIM, _m.CORRIGE, _m.CORRIGE_SEQ
 
 limpa = lambda w: re.sub(r'[^\wà-ÿÀ-ß%-]', '', w.lower())
 
 # ---------------------------------------------------------------- palavras com tempo
-segs = json.load(open(os.path.join(AQUI, 'audio', 'transcricao.json')))
+segs = json.load(open(os.path.join(AUDIO, 'transcricao.json')))
 ws = [{'w': w['w'].strip(), 's': w['s'], 'e': w['e']} for s in segs for w in s['words']]
 out, i = [], 0
 while i < len(ws):
@@ -153,5 +159,5 @@ for ci, (a, b, ref, icones, chaves) in enumerate(CENAS):
 modelo = open(os.path.join(AQUI, 'modelo.html')).read()
 pagina = modelo.replace('<!--CENAS-->', '\n'.join(cenas_html)).replace('/*DADOS*/', 'const CENAS = %s; const DESENHOS = %s; const FIM = %s;' % (
     json.dumps(cenas_js), json.dumps(desenhos), FIM))
-open(os.path.join(AQUI, 'pagina.html'), 'w').write(pagina)
+open(SAIDA, 'w').write(pagina)
 print('ok:', len(CENAS), 'cenas,', len(desenhos), 'desenhos')

@@ -285,3 +285,107 @@ ICONES = {
     'balanca': balanca, 'trofeu': trofeu, 'chama': chama, 'cruz': cruz, 'presente': presente, 'pao': pao,
     'calendario': calendario, 'cadeado': cadeado, 'barraca': barraca, 'balao': balao,
 }
+
+
+# ---------------------------------------------------------------- Jefté
+def porta():
+    return t('M-110 120 L-110 -60 Q-110 -140 0 -140 Q110 -140 110 -60 L110 120 Z', '#7d776d') + \
+        t('M-70 120 L-70 -40 Q-70 -95 0 -95 Q70 -95 70 -40 L70 120 Z', '#e0a33a') + \
+        t('M-70 120 L-70 -40 Q-70 -95 -10 -95 L-10 120 Z', B) + circ(-25, 30, 8, '#120a03') + \
+        t('M-10 120 L-150 170 M70 120 L180 165', cls='raio', extra='style="stroke:#e0a33a;stroke-width:10"')
+
+
+def tamborim():
+    s = f'<ellipse class="tinta" data-cor="{O}" cx="0" cy="0" rx="105" ry="105"/>' + \
+        f'<ellipse class="tinta fina" data-cor="#e9c58a" cx="0" cy="0" rx="72" ry="72"/>'
+    for a in range(0, 360, 45):
+        import math
+        x, y = 90 * math.cos(math.radians(a)), 90 * math.sin(math.radians(a))
+        s += circ(round(x), round(y), 10, OC)
+    return s + t('M60 70 L80 130 M90 40 L140 90', extra='style="stroke:#b3261e;stroke-width:9"')
+
+
+def altar(fogo=True):
+    s = t('M-110 120 L-110 20 L110 20 L110 120 Z', S) + t('M-110 55 L110 55 M-40 20 L-40 55 M40 55 L40 120 M-75 55 L-75 120', cls='fina')
+    if fogo:
+        s += t('M0 15 Q-90 -10 -60 -80 Q-45 -40 -20 -50 Q-30 -110 20 -150 Q20 -90 55 -70 Q90 -40 60 0 Q40 18 0 15 Z', O) + \
+            t('M0 12 Q-35 0 -25 -35 Q-5 -20 5 -45 Q30 -20 25 0 Q15 12 0 12 Z', R)
+    return s
+
+
+def estela():
+    s = t('M-90 125 L-90 -60 Q-90 -130 0 -130 Q90 -130 90 -60 L90 125 Z', '#3a3530')
+    for y in range(-80, 110, 28):
+        s += t(f'M-62 {y} L62 {y}', extra='style="stroke:#a59c8e;stroke-width:6;stroke-dasharray:10 8"')
+    return s
+
+
+def mapa_rios():
+    return t('M-150 -120 L150 -120 L150 120 L-150 120 Z', '#c99a5a') + \
+        t('M-40 -120 Q-60 -40 -35 20 Q-15 70 -45 120', extra='style="stroke:#1f4e8c;stroke-width:14"') + \
+        t('M-35 -50 Q40 -60 150 -80', extra='style="stroke:#1f4e8c;stroke-width:10"') + \
+        t('M-30 60 Q50 55 150 75', extra='style="stroke:#1f4e8c;stroke-width:10"') + \
+        txt(80, -95, 'Jaboque', 26, '#120a03') + txt(80, 105, 'Arnom', 26, '#120a03') + txt(-95, 10, 'Jordão', 24, '#120a03')
+
+
+def pomba():
+    return t('M-120 10 Q-60 -20 -10 0 Q20 -90 110 -110 Q70 -40 50 10 Q110 0 140 30 Q60 40 20 50 Q-20 80 -60 60 Q-90 40 -120 10 Z', '#9fbad6') + \
+        circ(-70, 10, 6, '#120a03') + t('M-120 10 L-145 0 L-125 22', extra='style="stroke-width:8"') + \
+        t('M-60 -60 L-90 -120 M0 -110 L0 -150 M70 -140 L100 -170', cls='raio')
+
+
+def faca():
+    return t('M-120 30 L60 -20 Q120 -35 130 0 Q90 25 -110 50 Z', '#a59c8e') + \
+        t('M-120 30 L-200 55 L-195 85 L-110 50', extra='style="stroke-width:12"') + t('M-205 45 L-185 100', extra='style="stroke-width:12"')
+
+
+def lenha():
+    s = ''
+    for y, rot in [(-40, -8), (0, 6), (40, -4), (80, 8)]:
+        s += f'<g transform="rotate({rot})"><rect class="tinta fina" data-cor="{B}" x="-130" y="{y - 18}" width="260" height="36" rx="18"/>' \
+             f'<circle class="tinta fina" data-cor="#c99a5a" cx="125" cy="{y}" r="16"/></g>'
+    return s + t('M0 -80 L0 115', extra='style="stroke:#5a3210;stroke-width:10"')
+
+
+def monte():
+    return t('M-160 120 L-40 -90 L20 0 L60 -50 L170 120 Z', '#8d8172') + t('M-40 -90 L-70 -35 L-40 -45 L-15 -40 Z', '#e9dcc0') + \
+        t('M-140 120 Q-20 80 160 120', cls='fina')
+
+
+def carneiro():
+    s = ''
+    for cx, cy in [(-35, 0), (5, -20), (45, -5), (20, 30), (-25, 35)]:
+        s += circ(cx, cy, 34, '#a59c8e')
+    s += t('M50 -30 Q100 -40 105 0 Q100 30 65 25 Z', '#3a2a1c') + t('M70 -35 Q40 -80 85 -85 Q120 -70 95 -40', extra='style="stroke:#7a4a22;stroke-width:12"')
+    s += t('M-150 120 Q-110 20 -60 40 Q-90 -60 -10 -60 M100 120 Q160 40 120 -20 M-30 120 L-30 60 M20 120 L20 60', extra='style="stroke:#2e6b30;stroke-width:12"')
+    return s
+
+
+def lamparina():
+    return t('M-110 40 Q-110 -20 0 -20 Q110 -20 130 20 L170 10 Q130 70 0 70 Q-110 70 -110 40 Z', OC) + \
+        t('M150 10 Q140 -40 165 -80 Q185 -40 170 0 Z', O) + t('M-110 25 Q-150 10 -140 -20', extra='style="stroke-width:12"')
+
+
+def idolo():
+    return t('M-70 120 L-70 90 L70 90 L70 120 Z', S) + t('M-50 90 L-50 -20 Q-50 -60 0 -60 Q50 -60 50 -20 L50 90 Z', OC) + \
+        circ(0, -95, 38, OC) + t('M-35 -115 L-60 -150 M35 -115 L60 -150', extra='style="stroke-width:12"') + \
+        circ(-14, -98, 6, '#120a03') + circ(14, -98, 6, '#120a03')
+
+
+def rio():
+    return t('M-160 -30 Q-80 -70 0 -30 Q80 10 160 -30 L160 60 Q80 100 0 60 Q-80 20 -160 60 Z', N) + \
+        t('M-120 0 Q-80 -15 -40 0 M20 20 Q60 5 100 20', extra='style="stroke:#9fbad6;stroke-width:8"')
+
+
+def general(cor=R):
+    return pessoa(cor) + t('M-42 -90 Q-42 -140 0 -140 Q42 -140 42 -90 Z', S) + t('M0 -140 L0 -170', extra='style="stroke:#b3261e;stroke-width:12"') + \
+        t('M75 110 L75 -60', extra='style="stroke:#7d776d;stroke-width:12"') + t('M60 -60 L75 -95 L90 -60 Z', S)
+
+
+def filha():
+    return pessoa(P, veu=True) + '<g transform="translate(95 -10) scale(0.38)">' + tamborim() + '</g>'
+
+
+ICONES.update({'porta': porta, 'tamborim': tamborim, 'altar': altar, 'estela': estela, 'mapa_rios': mapa_rios, 'pomba': pomba,
+               'faca': faca, 'lenha': lenha, 'monte': monte, 'carneiro': carneiro, 'lamparina': lamparina, 'idolo': idolo,
+               'rio': rio, 'general': general, 'filha': filha})

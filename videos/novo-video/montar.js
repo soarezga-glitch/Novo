@@ -5,7 +5,7 @@ const PREV = '/tmp/claude-0/-home-user-Novo/94a4c3e8-2639-5ba7-8b26-7b1b2821f111
 (async () => {
   const br = await chromium.launch();
   const pg = await br.newPage({ viewport: { width: 1920, height: 1080 } });
-  await pg.goto('file://' + path.join(__dirname, 'pagina.html'));
+  await pg.goto('file://' + path.resolve(process.env.PAGINA || path.join(__dirname, 'pagina.html')));
   await pg.evaluate(() => document.fonts.ready); await pg.evaluate(() => window.prepara());
   if (process.argv[2] === '--quadros') {
     for (const t of process.argv.slice(3)) {
