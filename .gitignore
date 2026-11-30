@@ -25,3 +25,6 @@ videos/jefte/audio/*.wav
 videos/jefte/render/
 videos/jefte/render/
 videos/jefte/facebook/*.mp4
+videos/nomes/render/*.mp4
+videos/nomes/render/*.txt
+videos/nomes/audio/*.wav

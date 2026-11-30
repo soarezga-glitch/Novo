@@ -109,7 +109,18 @@ class Desenha:
             masks = elementos(img, pts)
         obj = np.zeros((H, W), np.uint8)
         for mk in masks: obj |= mk.astype(np.uint8)
-        self.base = R.papel_limpo(img, obj)
+        if tipo == 'div':
+            # vinhetas grandes: papel liso (sem borrão da pintura por baixo)
+            fora = img[obj == 0].reshape(-1, 3).astype(np.float32)
+            pap = np.median(fora, axis=0) if len(fora) else np.array([200, 225, 240], np.float32)
+            rn = np.random.default_rng(1)
+            tex = cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 20) * 6 + \
+                  cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2) * 3
+            liso = pap[None, None, :] + tex[..., None]
+            o = cv2.GaussianBlur(obj.astype(np.float32), (0, 0), 4)[..., None]
+            self.base = img.astype(np.float32) * (1 - o) + liso * o
+        else:
+            self.base = R.papel_limpo(img, obj)
         # esboço a traço (lápis) sobre o papel
         g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
         dodge = np.clip(g / (cv2.GaussianBlur(g, (0, 0), 8) + 1) * 255, 0, 255)
@@ -119,7 +130,7 @@ class Desenha:
         self.sketch = sk[..., None] * self.base + (1 - sk[..., None]) * INK
         tinta = sk < 0.78
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        rng = np.random.default_rng(n)
+        rng = np.random.default_rng(sum(map(ord, str(n))))
         blob = cv2.GaussianBlur(rng.random((H, W)).astype(np.float32), (0, 0), 40)
         blob = (blob - blob.min()) / (blob.max() - blob.min())
         TS = np.full((H, W), 1e9, np.float32); TC = np.full((H, W), 1e9, np.float32)

@@ -8,14 +8,15 @@ import cv2, numpy as np, subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI)
+PROJ = os.environ.get('PROJ', AQUI)          # pasta com roteiro.py e frases.txt do vídeo
+sys.path.insert(0, AQUI); sys.path.insert(0, PROJ)
 from roteiro import SHOTS, FIM, CORTES
 
 W, H, FPS = 1920, 1080, 30
-IMG = os.path.join(AQUI, '..', 'imagens')
+IMG = os.path.join(PROJ, '..', 'imagens')
 FONTE = os.path.join(AQUI, '..', '..', 'novo-video', 'teste', 'fontes', 'merriweather.ttf')
 XF = 0.8  # crossfade entre cenas
-MAO = None  # imagem da mão com lápis: liga a mão desenhando vinhetas e elementos
+MAO = os.environ.get('MAO')  # imagem da mão com lápis: liga a mão desenhando vinhetas e elementos
 S = 1920 / 1672
 rng = np.random.default_rng(3)
 
@@ -24,7 +25,8 @@ def ease(x):
 
 @functools.lru_cache(maxsize=None)
 def carregar(n):
-    return cv2.resize(cv2.imread(os.path.join(IMG, f'{n:02d}.png')), (W, H), interpolation=cv2.INTER_CUBIC)
+    nome = f'{n:02d}.png' if isinstance(n, int) else f'{n}.png'
+    return cv2.resize(cv2.imread(os.path.join(IMG, nome)), (W, H), interpolation=cv2.INTER_CUBIC)
 
 def warp(img, cx, cy, z):
     hw, hh = W / (2 * z), H / (2 * z)
@@ -315,9 +317,9 @@ class Frase:
             f[y0:y1, x0:x1] = (f[y0:y1, x0:x1] * (1 - ra) + sub[..., :3] * ra).astype(np.uint8)
 
 def carregar_frases():
-    tr = json.load(open(os.path.join(AQUI, '..', 'audio', 'transcricao.json')))
+    tr = json.load(open(os.path.join(PROJ, '..', 'audio', 'transcricao.json')))
     lst = []
-    for ln in open(os.path.join(AQUI, 'frases.txt'), encoding='utf-8'):
+    for ln in open(os.path.join(PROJ, 'frases.txt'), encoding='utf-8'):
         ln = ln.strip()
         if not ln or ln.startswith('#'): continue
         a, n, txt = ln.split('|', 2); a, n = int(a), int(n)
