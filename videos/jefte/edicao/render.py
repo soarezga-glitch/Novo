@@ -15,6 +15,7 @@ W, H, FPS = 1920, 1080, 30
 IMG = os.path.join(AQUI, '..', 'imagens')
 FONTE = os.path.join(AQUI, '..', '..', 'novo-video', 'teste', 'fontes', 'merriweather.ttf')
 XF = 0.8  # crossfade entre cenas
+MAO = None  # imagem da mão com lápis: liga a mão desenhando vinhetas e elementos
 S = 1920 / 1672
 rng = np.random.default_rng(3)
 
@@ -150,6 +151,9 @@ def fazer(i):
     t1 = SHOTS[i + 1][0] if i + 1 < len(SHOTS) else FIM + 1
     if tipo == 'cena': return Cena(n, op, t0, t1)
     if tipo == 'painel': return Painel(n, op, t0, t1)
+    if MAO:
+        import desenho; desenho.MAO = MAO
+        return desenho.Desenha(n, tipo, op, t0, t1)
     return Revela(n, tipo, op, t0, t1)
 
 _cache = {}
@@ -281,11 +285,15 @@ class Frase:
         if k > 0:
             ki = min(int(k), nc - 1)
             li, xf, _, _ = self.chars[ki]
+            nl = len(self.linhas_y)
             for L, (y0, y1) in enumerate(self.linhas_y):
-                if L < li: tmask[y0:y1 + 20] = 1
+                # cada linha só na sua faixa (a de baixo não aparece antes da hora)
+                y0 = y0 - 8 if L == 0 else y0
+                y1 = y1 + 20 if L == nl - 1 else y1
+                if L < li: tmask[y0:y1] = 1
                 elif L == li:
                     ramp = np.clip((xf + 6 - np.arange(pw)) / 14, 0, 1)
-                    tmask[y0:y1 + 20] = ramp[None, :]
+                    tmask[y0:y1] = ramp[None, :]
             if k >= nc: tmask[:] = 1
         roi = f[Y:Y + ph, X:X + pw].astype(np.float32)
         sh = cv2.GaussianBlur(al, (0, 0), 10)
