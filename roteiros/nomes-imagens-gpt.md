@@ -56,3 +56,8 @@ Responda só "ok" e espere os pedidos.
 38. (CENA) Close de duas mãos abertas, com as cicatrizes dos cravos, segurando uma pequena pedra branca que brilha com luz dourada.
 39. (DIVIDIDA) Vinheta 1: AGAR sozinha no deserto, olhando para o céu. Vinheta 2: a mulher encurvada olhando para o chão. Vinheta 3: a mulher samaritana sozinha no poço ao meio-dia.
 40. (CENA) Várias MULHERES AFEGÃS de burca azul-clara numa rua do Afeganistão ao entardecer, e um raio de luz dourada descendo do céu sobre elas, com esperança.
+
+## Chamadas para ação (curtir, inscrever, sininho, compartilhar)
+41. (ELEMENTOS) 4 objetos, grandes e bem espaçados: uma mão fazendo sinal de positivo (polegar para cima), um botão retangular vermelho de cantos arredondados com um triângulo branco no meio (como botão de play), um sino dourado brilhante, uma seta curva de compartilhar. Usada na chamada do começo.
+42. (ELEMENTOS) 4 objetos: uma Bíblia aberta com uma lamparina acesa ao lado, um coração vermelho, um sino dourado com raios de luz, uma mão fazendo sinal de positivo. Usada na chamada do meio.
+43. (CENA) À noite, uma mesa de madeira com um pergaminho em branco, uma pena de escrever e muitas lamparinas de barro acesas em volta, cada uma com uma chama dourada; clima de oração e acolhimento. Usada no final (comentários com nomes, curtir e se inscrever).
