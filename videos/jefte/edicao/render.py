@@ -182,6 +182,7 @@ def fonte(sz, peso):
 FT = fonte(54, 800)
 TINTA = (52, 30, 14); VERM = (172, 20, 26)
 MAXW = 1240; LH = 72
+Y_TOPO = None  # posição fixa do pergaminho (versão vertical)
 
 def tokens(txt):
     """Palavras como listas de pedaços (texto, vermelho): 'abre.' = [('abre', True), ('.', False)]."""
@@ -270,7 +271,7 @@ class Frase:
         if fade <= 0 or o <= 0: return
         pw, ph = self.pw, self.ph
         vis = max(2, int(pw * o)); xa = (pw - vis) // 2
-        X = (W - pw) // 2; Y = H - ph - 48
+        X = (W - pw) // 2; Y = H - ph - 48 if Y_TOPO is None else Y_TOPO
         # sombra
         al = self.pap_a.copy(); al[:, :xa] = 0; al[:, xa + vis:] = 0
         # texto escrito: progresso por letra
