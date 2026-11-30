@@ -1,4 +1,4 @@
-"""Vídeo próprio do Facebook (horizontal, ~1,5 min): imagens do Jefté, chamada no topo,
+"""Vídeo próprio do Facebook (vertical com a imagem horizontal inteira no meio, ~1,5 min): imagens do Jefté, chamada no topo,
 pergaminho com frases embaixo, trilha de época.
 
 usage: python3 -I montar.py saida.mp4 [--quadros t1 t2 ...]
@@ -43,6 +43,7 @@ FRASES_TXT = [
     (86.1, 89.9, 'Deus entregou o seu Filho *único*.'),
     (94.7, 98.2, 'Siga a página *Noites Bíblicas*.'),
 ]
+R.MAXW = 880
 FRASES = [R.Frase(s, e, t, FRASES_TXT[j + 1][0] - 0.7 if j + 1 < len(FRASES_TXT) else None)
           for j, (s, e, t) in enumerate(FRASES_TXT)]
 
@@ -57,33 +58,43 @@ TOPO = [
     (94.5, 'SIGA A PÁGINA', 'NOITES BÍBLICAS'),
 ]
 FONTES = os.path.join(AQUI, '..', '..', 'novo-video', 'teste', 'fontes')
-ANTON = ImageFont.truetype(os.path.join(FONTES, 'anton.ttf'), 92)
-W, H, FPS = 1920, 1080, 30
-BAND = 190
+ANTON = ImageFont.truetype(os.path.join(FONTES, 'anton.ttf'), 100)
+CINZEL = ImageFont.truetype(os.path.join(FONTES, 'cinzel.ttf'), 44)
+try: CINZEL.set_variation_by_axes([700])
+except Exception: pass
+W, H, FPS = 1080, 1920, 30          # vídeo vertical
+IW, IH = 1080, 608                  # imagem horizontal inteira, sem cortar
+IY = 640                            # topo da imagem
+TH = IY - 20                        # altura da área de texto de cima
 
 def camada(branco, amarelo):
-    im = Image.new('RGBA', (W, BAND), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    wb = d.textlength(branco + ' ', font=ANTON); wa = d.textlength(amarelo, font=ANTON)
-    x = (W - wb - wa) / 2; y = BAND / 2 + 4
-    d.text((x, y), branco + ' ', font=ANTON, fill=(255, 255, 255, 255), anchor='lm', stroke_width=7, stroke_fill=(0, 0, 0, 255))
-    d.text((x + wb, y), amarelo, font=ANTON, fill=(255, 214, 0, 255), anchor='lm', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    im = Image.new('RGBA', (W, TH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((W / 2, 120), 'NOITES BÍBLICAS', font=CINZEL, fill=(232, 196, 120, 255), anchor='mm')
+    d.text((W / 2, 330), branco, font=ANTON, fill=(255, 255, 255, 255), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((W / 2, 470), amarelo, font=ANTON, fill=(255, 214, 0, 255), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0, 255))
     a = np.array(im).astype(np.float32)
     return a[..., [2, 1, 0]], a[..., 3:] / 255
 CAMADAS = [camada(b, a) for _, b, a in TOPO]
-grad = (np.clip(1 - np.arange(BAND + 60) / (BAND + 60), 0, 1) ** 1.3 * 0.55)[:, None, None]
+R.Y_TOPO = IY + IH + 45
 
 def quadro(t):
-    f = R.quadro_fundo(t).astype(np.float32)
-    f[:BAND + 60] *= (1 - grad)
+    f = R.quadro_fundo(t)
+    bg = cv2.resize(f, (int(H * 16 / 9), H)); x0 = (bg.shape[1] - W) // 2
+    bg = cv2.GaussianBlur(bg[:, x0:x0 + W], (0, 0), 30).astype(np.float32) * 0.4
+    im = cv2.resize(f, (IW, IH), interpolation=cv2.INTER_AREA).astype(np.float32)
+    sh = np.zeros((H, W), np.float32); sh[IY + 10:IY + IH + 18] = 1
+    sh = cv2.GaussianBlur(sh, (0, 0), 16)[..., None] * 0.6
+    c = bg * (1 - sh); c[IY:IY + IH] = im
     i = max(k for k, (s, _, _) in enumerate(TOPO) if s <= t)
     rgb, a = CAMADAS[i]
-    entra = R.ease((t - TOPO[i][0]) / 0.35) if i > 0 else 1.0
-    a = a * entra
-    f[:BAND] = f[:BAND] * (1 - a) + rgb * a
-    f = np.clip(f, 0, 255).astype(np.uint8)
+    a = a * (R.ease((t - TOPO[i][0]) / 0.35) if i > 0 else 1.0)
+    c[:TH] = c[:TH] * (1 - a) + rgb * a
+    c = np.clip(c, 0, 255).astype(np.uint8)
+    R.W, R.H = W, H
     for p in FRASES:
-        if p.ativo(t): p.desenha(f, t)
-    return f
+        if p.ativo(t): p.desenha(c, t)
+    R.W, R.H = 1920, 1080
+    return c
 
 def main():
     out = sys.argv[1]
