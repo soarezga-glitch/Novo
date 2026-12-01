@@ -50,3 +50,11 @@ A série virou o carro-chefe; "para dormir" fica como formato secundário, para 
 
 ## Voz
 Não usar áudio de outros canais. Opções: Aline gravando, voz da Aline clonada (com consentimento) no Fish Audio, ou voz pronta.
+
+## Modelo de thumb que mais deu resultado (dez/2026)
+Vencedoras: João 3 (41 mil), Levítico 16 (6,2 mil), Melquisedeque (1,3 mil).
+- Metade esquerda: texto enorme em 3 linhas, sobre fundo de papel creme/pergaminho com borda queimada:
+  linha pequena ("SE VOCÊ ENTENDER"), linha gigante em azul-marinho (o tema: "JOÃO 3"), faixa vermelha com texto branco ("ENTENDE TUDO").
+- Metade direita: UM objeto-símbolo grande, sem rosto de pessoa (cruz, serpente na cruz, cálice, cordeiro), luz dourada dramática atrás, céu escuro.
+- Título no formato "Se Você Entender X, Entende Y".
+- As de pior resultado: rosto de pessoa + pergunta + selo "Noites Bíblicas".
