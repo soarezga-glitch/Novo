@@ -268,7 +268,10 @@ class Frase:
         self.abre = s - 0.7
         fecha = max(e + 2.5, s + 3.5)
         if prox is not None: fecha = min(fecha, prox - 1.0)
-        self.fecha = max(fecha, e + 0.4)
+        fecha = max(fecha, s + 1.2)
+        if prox is not None: fecha = min(fecha, prox - 0.45)   # nunca encosta na próxima frase
+        self.fecha = fecha
+        self.e = min(self.e, fecha - 0.4)                      # termina de escrever antes de sumir
     def ativo(self, t):
         return self.abre <= t < self.fecha + 0.45
     def desenha(self, f, t):

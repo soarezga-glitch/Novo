@@ -111,8 +111,14 @@ class Desenha:
         for mk in masks: obj |= mk.astype(np.uint8)
         if tipo == 'div':
             # vinhetas grandes: papel liso (sem borrão da pintura por baixo)
-            fora = img[obj == 0].reshape(-1, 3).astype(np.float32)
-            pap = np.median(fora, axis=0) if len(fora) else np.array([200, 225, 240], np.float32)
+            # cor do papel: as faixas em branco entre as vinhetas
+            cols = []
+            for mk in masks[1:]:
+                x0 = int(np.where(mk.any(0))[0].min())
+                cols.append(img[60:H - 60, max(x0 - 6, 0):x0].reshape(-1, 3))
+            fora = np.concatenate(cols).astype(np.float32) if cols else img[obj == 0].reshape(-1, 3).astype(np.float32)
+            Lf = fora.sum(1)
+            pap = np.median(fora[Lf >= np.percentile(Lf, 50)], axis=0)
             rn = np.random.default_rng(1)
             tex = cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 20) * 6 + \
                   cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2) * 3
