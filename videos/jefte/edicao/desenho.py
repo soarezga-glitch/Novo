@@ -149,14 +149,27 @@ class Desenha:
         TS = np.full((H, W), 1e9, np.float32); TC = np.full((H, W), 1e9, np.float32)
         DC = np.ones((H, W), np.float32); FIELD = np.zeros((H, W), np.float32)
         ordem = sorted(range(len(masks)), key=lambda i: tempos[i])
+        # todos os objetos/vinhetas precisam terminar antes da cena acabar
+        LIM = t1 - 0.8; MIN = 2.6
+        ts = [tempos[i] for i in ordem]
+        if ts and ts[-1] > LIM - MIN:
+            a0 = min(ts[0], LIM - MIN * len(ts)); a0 = max(a0, t0 - 0.2)
+            passo = (LIM - MIN - a0) / max(1, len(ts) - 1)
+            novo = [min(ts[k], a0 + k * passo) for k in range(len(ts))]
+            for k in range(1, len(novo)): novo[k] = max(novo[k], novo[k - 1] + min(MIN, passo))
+            tempos = list(tempos)
+            for k, i in enumerate(ordem): tempos[i] = novo[k]
         self.fases = []   # (t_ini, t_fim_esboço, t_fim_cor, células, centro)
         for j, i in enumerate(ordem):
             mk = masks[i]
             if not mk.any(): continue
             tr = tempos[i]
-            prox = tempos[ordem[j + 1]] if j + 1 < len(ordem) else t1
-            win = max(2.5, prox - tr)
-            t_sk = float(np.clip(win * 0.45, 1.8, 5.0)); t_col = float(np.clip(win * 0.17, 1.0, 2.0))
+            prox = tempos[ordem[j + 1]] if j + 1 < len(ordem) else LIM
+            win = max(1.6, prox - tr)
+            t_sk = float(np.clip(win * 0.5, 1.0, 4.0)); t_col = float(np.clip(win * 0.2, 0.6, 1.5))
+            sobra = win - 0.45
+            if t_sk + t_col > sobra:
+                f = sobra / (t_sk + t_col); t_sk *= f; t_col *= f
             ys, xs = np.where(mk)
             cy0, cx0 = ys.min() // CELL, xs.min() // CELL
             cy1, cx1 = ys.max() // CELL, xs.max() // CELL

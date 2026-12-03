@@ -16,6 +16,7 @@ W, H, FPS = 1920, 1080, 30
 IMG = os.path.join(PROJ, '..', 'imagens')
 FONTE = os.path.join(AQUI, '..', '..', 'novo-video', 'teste', 'fontes', 'merriweather.ttf')
 XF = 0.8  # crossfade entre cenas
+ESCREVE = os.environ.get('ESCREVE') == '1'  # 1 = letra por letra
 MAO = os.environ.get('MAO')  # imagem da mão com lápis: liga a mão desenhando vinhetas e elementos
 S = 1920 / 1672
 rng = np.random.default_rng(3)
@@ -285,6 +286,7 @@ class Frase:
         al = self.pap_a.copy(); al[:, :xa] = 0; al[:, xa + vis:] = 0
         # texto escrito: progresso por letra
         prog = (t - self.s) / max(0.3, self.e - self.s)
+        if not ESCREVE: prog = 1.0   # frase inteira já aparece quando o pergaminho abre
         nc = len(self.chars); k = prog * nc
         tmask = np.zeros((ph, pw), np.float32)
         if k > 0:
