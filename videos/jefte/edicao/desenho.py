@@ -103,7 +103,14 @@ class Desenha:
         self.t0, self.t1 = t0, t1
         self.col = img.astype(np.float32)
         if tipo == 'div':
-            masks = paineis(img); tempos = list(op)
+            if n in R.CORTES:   # cortes manuais (x no espaço 1672) quando a detecção erra
+                c = R.CORTES[n]; xs = [40, int(c[0] * R.S), int(c[1] * R.S), W - 40]
+                masks = []
+                for i in range(3):
+                    mk = np.zeros((H, W), bool); mk[40:H - 40, xs[i] + 3:xs[i + 1] - 3] = True; masks.append(mk)
+            else:
+                masks = paineis(img)
+            tempos = list(op)
         else:
             pts = [(x * R.S, y * R.S) for x, y, _ in op]; tempos = [t for _, _, t in op]
             masks = elementos(img, pts)

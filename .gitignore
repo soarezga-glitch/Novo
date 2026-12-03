@@ -36,3 +36,6 @@ videos/names-en/facebook/*.mp4
 videos/isaias/render/*.mp4
 videos/isaias/render/*.txt
 videos/isaias/audio/*.wav
+videos/eva/render/*.mp4
+videos/eva/render/*.txt
+videos/eva/audio/*.wav
