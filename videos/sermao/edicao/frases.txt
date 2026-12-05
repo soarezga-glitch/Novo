@@ -1,0 +1,79 @@
+# segundo|nº de trechos|texto (*palavra* = vermelho)
+30|3|Um carpinteiro de *Nazaré*.
+42|3|Ele se *senta*.
+51|2|A primeira palavra: "*Bem-aventurados*".
+61|3|Foi uma virada no jeito de enxergar a *vida*.
+110|3|Os mansos vão herdar a *terra*.
+129|3|Duas casas, dois alicerces e uma *tempestade*.
+143|3|Deixe o seu *like* e se inscreva.
+175|3|Quando um rabino se sentava, todos ficavam em *silêncio*.
+189|3|Bem-aventurados os pobres de espírito, porque deles é o *Reino* dos céus.
+237|3|Felizes os que sabem que *precisam* de Deus.
+249|3|Ali a graça encontra *você*.
+261|3|Bem-aventurados os que choram, porque serão *consolados*.
+285|2|Você não vai atravessar a dor *sozinho*.
+288|3|Bem-aventurados os *mansos*.
+310|3|Manso: um cavalo forte que foi *domado*.
+324|3|Ter força e escolher não *ferir*.
+330|4|Bem-aventurados os que têm fome e sede de *justiça*.
+364|4|Os misericordiosos. Os limpos de coração. Os *pacificadores*.
+383|3|Os que *fazem* a paz.
+401|4|Bem-aventurados os que sofrem *perseguição*.
+446|4|Não vim para revogar, mas para *cumprir*.
+470|4|Se a vossa justiça não exceder a dos *fariseus*...
+493|4|A justiça do Reino começa por *dentro*.
+514|5|"Ouvistes que foi dito. Eu, porém, vos *digo*."
+531|3|O assassinato começa com a raiva *guardada*.
+555|3|Um relacionamento quebrado é mais urgente que um *culto*.
+575|3|Jesus vai até a *raiz*.
+622|2|Jesus trata o pecado como *fogo*.
+639|3|Algumas coisas precisam ser *cortadas*.
+676|4|Amai a vossos *inimigos*.
+706|4|Se te baterem na face direita, oferece a *outra*.
+725|5|Se te obrigarem a andar uma milha, vai com ele *duas*.
+766|4|Ele faz o sol nascer sobre maus e *bons*.
+785|1|É ficar parecido com o *Pai*.
+810|4|Ele nos amou quando ainda éramos seus *inimigos*.
+837|4|Deixe o seu *like* e compartilhe.
+849|3|Pai nosso, que estás nos *céus*.
+875|2|Pai *nosso*.
+882|3|Venha o teu *Reino*.
+899|2|O pão nosso de cada dia nos dá *hoje*.
+920|3|Perdoa-nos, assim como nós *perdoamos*.
+953|3|E não nos induzas à tentação, mas livra-nos do *mal*.
+986|3|Não ajunteis tesouros na *terra*.
+1011|3|Hoje as traças têm outro *nome*.
+1027|3|Onde estiver o vosso tesouro, aí estará o vosso *coração*.
+1046|3|Não podeis servir a Deus e a *Mamom*.
+1086|3|Um tesouro que a traça não *come*.
+1101|3|O que o seu tesouro diz sobre o seu *coração*?
+1116|3|Não andeis *ansiosos* pela vossa vida.
+1154|4|Olhai para as aves do *céu*.
+1162|2|Não tendes vós muito mais *valor*?
+1188|3|Olhai para os lírios do *campo*.
+1213|3|Nem Salomão se vestiu como *eles*.
+1237|2|A ansiedade só rouba a paz de *hoje*.
+1244|4|Buscai primeiro o *Reino* de Deus.
+1278|3|Basta a cada dia o seu *mal*.
+1289|3|Você está sendo *cuidado*.
+1307|2|Não julgueis, para que não sejais *julgados*.
+1335|4|Por que reparas no cisco e não vês a *trave*?
+1376|2|O problema é o *orgulho*.
+1395|4|Tira primeiro a trave do teu *olho*.
+1432|4|Tudo o que quereis que vos façam, *fazei*.
+1466|4|Vá e faça o bem que gostaria de *receber*.
+1517|3|Ele termina com uma *escolha*.
+1520|4|Edificou a sua casa sobre a *rocha*.
+1568|5|E desceu a chuva, e não caiu, porque estava sobre a *rocha*.
+1580|5|Edificou sobre a areia, e caiu, e foi grande a sua *queda*.
+1599|2|Dois construtores. Duas casas. A mesma *tempestade*.
+1617|3|Os dois *ouviram*.
+1631|3|Não quanto da Bíblia você sabe, mas quanto você *vive*.
+1666|2|A tempestade só *revela* o alicerce.
+1670|4|Ele ensinava como tendo *autoridade*.
+1732|3|O que você vai fazer com *isso*?
+1751|4|A rocha continua no mesmo *lugar*.
+1768|4|Construa *hoje*.
+1785|4|Qual parte do sermão mais falou com *você*?
+1803|3|Se inscreva e ative o *sininho*.
+1820|1|Fica em *paz*.

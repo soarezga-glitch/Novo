@@ -103,7 +103,12 @@ class Desenha:
         self.t0, self.t1 = t0, t1
         self.col = img.astype(np.float32)
         if tipo == 'div':
-            if n in R.CORTES:   # cortes manuais (x no espaço 1672) quando a detecção erra
+            if n in R.CORTES and R.CORTES[n][0] == 'h':   # vinhetas empilhadas (linhas), y no espaço 941
+                c = R.CORTES[n]; ys = [30, int(c[1] * R.S), int(c[2] * R.S), H - 30]
+                masks = []
+                for i in range(3):
+                    mk = np.zeros((H, W), bool); mk[ys[i] + 3:ys[i + 1] - 3, 30:W - 30] = True; masks.append(mk)
+            elif n in R.CORTES:   # cortes manuais (x no espaço 1672) quando a detecção erra
                 c = R.CORTES[n]; xs = [40, int(c[0] * R.S), int(c[1] * R.S), W - 40]
                 masks = []
                 for i in range(3):
@@ -120,12 +125,19 @@ class Desenha:
             # vinhetas grandes: papel liso (sem borrão da pintura por baixo)
             # cor do papel: as faixas em branco entre as vinhetas
             cols = []
-            for mk in masks[1:]:
+            if n in R.CORTES and R.CORTES[n][0] == 'h':
+                masks_v = []   # vinhetas em faixas: sem colunas de papel; usa papel creme
+            else:
+                masks_v = masks[1:]
+            for mk in masks_v:
                 x0 = int(np.where(mk.any(0))[0].min())
                 cols.append(img[60:H - 60, max(x0 - 6, 0):x0].reshape(-1, 3))
-            fora = np.concatenate(cols).astype(np.float32) if cols else img[obj == 0].reshape(-1, 3).astype(np.float32)
-            Lf = fora.sum(1)
-            pap = np.median(fora[Lf >= np.percentile(Lf, 50)], axis=0)
+            if cols:
+                fora = np.concatenate(cols).astype(np.float32)
+                Lf = fora.sum(1)
+                pap = np.median(fora[Lf >= np.percentile(Lf, 50)], axis=0)
+            else:
+                pap = np.array([196, 226, 242], np.float32)   # creme (BGR)
             rn = np.random.default_rng(1)
             tex = cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 20) * 6 + \
                   cv2.GaussianBlur(rn.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 1.2) * 3
