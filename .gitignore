@@ -42,3 +42,6 @@ videos/eva/audio/*.wav
 videos/sermao/render/*.mp4
 videos/sermao/render/*.txt
 videos/sermao/audio/*.wav
+videos/jonas/render/*.mp4
+videos/jonas/render/*.txt
+videos/jonas/audio/*.wav

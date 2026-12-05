@@ -103,7 +103,15 @@ class Desenha:
         self.t0, self.t1 = t0, t1
         self.col = img.astype(np.float32)
         if tipo == 'div':
-            if n in R.CORTES and R.CORTES[n][0] == 'h':   # vinhetas empilhadas (linhas), y no espaço 941
+            if n in R.CORTES and R.CORTES[n][0] == 'p':   # divisões inclinadas: (x_topo, x_base) no espaço 1672
+                c = R.CORTES[n]
+                yy_, xx_ = np.mgrid[0:H, 0:W]
+                f = yy_ / (H - 1)
+                d1 = (c[1][0] + (c[1][1] - c[1][0]) * f) * R.S
+                d2 = (c[2][0] + (c[2][1] - c[2][0]) * f) * R.S
+                borda = (yy_ > 30) & (yy_ < H - 30) & (xx_ > 30) & (xx_ < W - 30)
+                masks = [borda & (xx_ < d1 - 4), borda & (xx_ > d1 + 4) & (xx_ < d2 - 4), borda & (xx_ > d2 + 4)]
+            elif n in R.CORTES and R.CORTES[n][0] == 'h':   # vinhetas empilhadas (linhas), y no espaço 941
                 c = R.CORTES[n]; ys = [30, int(c[1] * R.S), int(c[2] * R.S), H - 30]
                 masks = []
                 for i in range(3):
@@ -125,8 +133,8 @@ class Desenha:
             # vinhetas grandes: papel liso (sem borrão da pintura por baixo)
             # cor do papel: as faixas em branco entre as vinhetas
             cols = []
-            if n in R.CORTES and R.CORTES[n][0] == 'h':
-                masks_v = []   # vinhetas em faixas: sem colunas de papel; usa papel creme
+            if n in R.CORTES and R.CORTES[n][0] in ('h', 'p'):
+                masks_v = []   # sem colunas retas de papel; usa papel creme
             else:
                 masks_v = masks[1:]
             for mk in masks_v:
