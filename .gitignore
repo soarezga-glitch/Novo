@@ -45,3 +45,6 @@ videos/sermao/audio/*.wav
 videos/jonas/render/*.mp4
 videos/jonas/render/*.txt
 videos/jonas/audio/*.wav
+videos/noe/render/*.mp4
+videos/noe/render/*.txt
+videos/noe/audio/*.wav
