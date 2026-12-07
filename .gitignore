@@ -48,3 +48,4 @@ videos/jonas/audio/*.wav
 videos/noe/render/*.mp4
 videos/noe/render/*.txt
 videos/noe/audio/*.wav
+videos/noe/render/*.log
