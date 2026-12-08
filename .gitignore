@@ -49,3 +49,7 @@ videos/noe/render/*.mp4
 videos/noe/render/*.txt
 videos/noe/audio/*.wav
 videos/noe/render/*.log
+videos/salmo23/render/*.mp4
+videos/salmo23/render/*.txt
+videos/salmo23/render/*.log
+videos/salmo23/audio/*.wav

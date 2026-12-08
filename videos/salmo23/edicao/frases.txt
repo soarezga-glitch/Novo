@@ -1,0 +1,78 @@
+# segundo|nº de trechos|texto (*palavra* = vermelho)
+0|1|Belém, *madrugada*.
+14|1|Menos um *menino*.
+41|1|Um leão pega um *cordeiro*.
+44|1|E o menino não *foge*.
+62|1|O nome dele era *Davi*.
+79|1|O Senhor é o meu pastor, nada me *faltará*.
+98|1|Uma palavra que muda de *repente*.
+125|1|Se você entender o Salmo 23, entende a *Bíblia* toda.
+139|2|Deixe o seu *like* e se inscreva.
+144|1|A última peça muda *tudo*.
+165|1|O pastor dormia no *chão*.
+182|1|O Senhor é o meu *pastor*.
+194|1|O meu pastor. É *pessoal*.
+212|1|O chão amanhecia coberto de *maná*.
+231|1|Coisa nenhuma te *faltou*.
+238|1|Primeira peça: o *deserto*.
+247|1|Tinha o pão de cada *dia*.
+260|2|Deitar-me faz em verdes *pastos*.
+275|1|Ovelha nervosa não *deita*.
+285|1|Águas de *descanso*.
+303|1|É o pastor quem te faz *deitar*.
+308|1|Refrigera a minha *alma*.
+310|2|Shuv: *voltar*.
+323|1|Porque ovelha se *perde*.
+357|1|Coloca a ovelha nos *ombros*.
+364|2|Segunda peça: a ovelha *perdida*.
+371|1|Ele vai *atrás*.
+381|1|Fez exatamente o que o leão *fazia*.
+411|1|Um homem pobre com só uma *ovelhinha*.
+435|1|Esse homem és *tu*.
+437|1|O pastor tinha virado o *leão*.
+443|1|Cria em mim, ó Deus, um coração *puro*.
+455|2|Deixe o seu *like* e compartilhe.
+483|2|Davi subiu o Monte das Oliveiras *chorando*.
+502|2|Ainda que eu ande pelo vale da sombra da *morte*.
+541|1|Ele. Ele. *Ele*.
+548|1|Porque *tu* estás comigo.
+554|2|Sobre Deus no pasto. *Com* Deus no vale.
+566|1|Tu estás comigo: o *centro* do salmo.
+587|2|Você não atravessa *sozinho*.
+606|1|Uma protege, o outro *resgata*.
+613|3|Terceira peça: o *vale*.
+618|1|Emanuel, Deus *conosco*.
+628|1|Preparas-me uma *mesa*.
+682|2|Este povo está *faminto*.
+692|2|O meu cálice *transborda*.
+716|1|O pastorzinho escolhido para ser *rei*.
+719|1|Quarta peça: a *mesa*.
+734|1|Este cálice é a nova *aliança*.
+741|2|A bondade e a misericórdia me *seguirão*.
+746|1|Radaf: *perseguir*.
+777|3|Quem corre atrás de mim é a *misericórdia*.
+784|2|Hesed: o amor que não *desiste*.
+794|2|Quinta peça: a misericórdia que *persegue*.
+800|1|Tem alguém correndo atrás de *você*.
+820|1|Eu vou construir uma casa para *você*.
+828|1|A última *peça*.
+858|1|Eu mesmo buscarei as minhas *ovelhas*.
+873|1|O meu servo *Davi*.
+892|2|Hoje, na cidade de Davi, vos nasceu o *Salvador*.
+909|1|Eu sou o bom *pastor*.
+911|1|O bom pastor dá a sua *vida*.
+917|2|Jesus não só arriscou. Ele *deu*.
+936|1|Jesus subiu para entregar a *dele*.
+943|3|Deus meu, por que me *desamparaste*?
+955|2|Ele atravessou o vale *sozinho*.
+971|3|O Cordeiro as *apascentará*.
+980|1|O Cordeiro é quem *pastoreia*.
+981|3|O pastor se tornou *cordeiro*.
+1003|3|Quem entende o Salmo 23 entende a *Bíblia* toda.
+1050|4|Você não vai passar *sozinho*.
+1062|3|Diga: tu estás *comigo*.
+1068|1|Deixa o pastor te fazer *deitar*.
+1070|3|Qual peça você nunca tinha *percebido*?
+1084|3|Se inscreva e ative o *sininho*.
+1106|1|Como Davi poderia *saber*?
+1112|2|Durma em *paz*.

@@ -117,10 +117,10 @@ class Desenha:
                 for i in range(3):
                     mk = np.zeros((H, W), bool); mk[ys[i] + 3:ys[i + 1] - 3, 30:W - 30] = True; masks.append(mk)
             elif n in R.CORTES:   # cortes manuais (x no espaço 1672) quando a detecção erra
-                c = R.CORTES[n]; xs = [40, int(c[0] * R.S), int(c[1] * R.S), W - 40]
+                c = R.CORTES[n]; xs = [0, int(c[0] * R.S), int(c[1] * R.S), W]   # até a borda: a pintura vai até o fim do quadro
                 masks = []
                 for i in range(3):
-                    mk = np.zeros((H, W), bool); mk[40:H - 40, xs[i] + 3:xs[i + 1] - 3] = True; masks.append(mk)
+                    mk = np.zeros((H, W), bool); mk[0:H, xs[i] + (3 if i else 0):xs[i + 1] - (3 if i < 2 else 0)] = True; masks.append(mk)
             else:
                 masks = paineis(img)
             tempos = list(op)
