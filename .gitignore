@@ -53,3 +53,4 @@ videos/salmo23/render/*.mp4
 videos/salmo23/render/*.txt
 videos/salmo23/render/*.log
 videos/salmo23/audio/*.wav
+videos/shorts/**/*.mp4
