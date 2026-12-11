@@ -2,7 +2,7 @@
 # cortes colados na fala + passagem suave (imagem funde 0,35 s; som da cena anterior abaixa, a próxima entra cheia)
 import subprocess, glob
 U = "/root/.claude/uploads/94a4c3e8-2639-5ba7-8b26-7b1b2821f111"
-F = "/home/user/Novo/videos/numeros-21/fontes/cormorant.ttf"
+F = "/home/user/Novo/videos/novo-video/teste/fontes/merriweather.ttf"
 CL = [("bf71a472", 1.0, 9.0),   # 1 João não começa em Belém
       ("34c419c9", 0.9, 8.8),   # 2 No princípio era o Verbo
       ("f71e8edc", 0.1, 9.8),   # 3 o bebê disse haja luz
@@ -20,8 +20,8 @@ for i, (k, a, b) in enumerate(CL):
     if i == len(CL) - 1:
         d = b - a; T = d + HOLD
         v += (f",tpad=stop_mode=clone:stop_duration={HOLD}"
-              f",drawtext=fontfile={F}:text='JOÃO 1':fontsize=130:fontcolor=white:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14:alpha='if(lt(t,{d-0.6}),0,min(1,(t-{d-0.6})/0.5))'"
-              f",drawtext=fontfile={F}:text='Vídeo completo no canal':fontsize=78:fontcolor=white:borderw=3:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14+160:alpha='if(lt(t,{d-0.3}),0,min(1,(t-{d-0.3})/0.5))'"
+              f",drawtext=fontfile={F}:text='JOÃO 1':fontsize=110:fontcolor=white:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14:alpha='if(lt(t,{d-0.6}),0,min(1,(t-{d-0.6})/0.5))'"
+              f",drawtext=fontfile={F}:text='Vídeo completo no canal':fontsize=64:fontcolor=white:borderw=3:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14+160:alpha='if(lt(t,{d-0.3}),0,min(1,(t-{d-0.3})/0.5))'"
               f",fade=t=out:st={T-0.6}:d=0.6")
         au += f",apad=pad_dur={HOLD},afade=t=out:st={d+1.0}:d=1.5"
     fc += [v + f"[v{i}]", au + f"[a{i}]"]
