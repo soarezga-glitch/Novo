@@ -59,3 +59,8 @@ videos/salmo22/render/*.txt
 videos/salmo22/render/*.log
 videos/salmo22/audio/*.wav
 videos/salmo22/audio/salmo22-leve.mp3
+videos/joao1/render/*.mp4
+videos/joao1/render/*.txt
+videos/joao1/render/*.log
+videos/joao1/audio/*.wav
+videos/joao1/audio/joao1-leve.mp3
