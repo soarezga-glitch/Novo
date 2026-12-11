@@ -1,5 +1,5 @@
 ===== BLOCO 1 (cenas 1 a 15) =====
-Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 1 a 15 do meu vídeo do canal "O Tio da Grana"). Coloque o número da cena embaixo de cada imagem.
+Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 1 a 15 do meu vídeo do canal "O Tio da Grana"). Antes de cada imagem, escreva na sua resposta o número da cena. NÃO escreva o número dentro da imagem.
 
 ESTILO (igual em todas):
 - Formato horizontal 16:9.
@@ -32,7 +32,7 @@ CENAS:
 
 
 ===== BLOCO 2 (cenas 16 a 30) =====
-Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 16 a 30 do meu vídeo do canal "O Tio da Grana"). Coloque o número da cena embaixo de cada imagem.
+Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 16 a 30 do meu vídeo do canal "O Tio da Grana"). Antes de cada imagem, escreva na sua resposta o número da cena. NÃO escreva o número dentro da imagem.
 
 ESTILO (igual em todas):
 - Formato horizontal 16:9.
@@ -65,7 +65,7 @@ CENAS:
 
 
 ===== BLOCO 3 (cenas 31 a 45) =====
-Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 31 a 45 do meu vídeo do canal "O Tio da Grana"). Coloque o número da cena embaixo de cada imagem.
+Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 31 a 45 do meu vídeo do canal "O Tio da Grana"). Antes de cada imagem, escreva na sua resposta o número da cena. NÃO escreva o número dentro da imagem.
 
 ESTILO (igual em todas):
 - Formato horizontal 16:9.
@@ -98,7 +98,7 @@ CENAS:
 
 
 ===== BLOCO 4 (cenas 46 a 60) =====
-Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 46 a 60 do meu vídeo do canal "O Tio da Grana"). Coloque o número da cena embaixo de cada imagem.
+Gere 15 imagens SEPARADAS, uma para cada cena abaixo (cenas 46 a 60 do meu vídeo do canal "O Tio da Grana"). Antes de cada imagem, escreva na sua resposta o número da cena. NÃO escreva o número dentro da imagem.
 
 ESTILO (igual em todas):
 - Formato horizontal 16:9.
@@ -131,7 +131,7 @@ CENAS:
 
 
 ===== BLOCO 5 (cenas 61 a 74) =====
-Gere 14 imagens SEPARADAS, uma para cada cena abaixo (cenas 61 a 74 do meu vídeo do canal "O Tio da Grana"). Coloque o número da cena embaixo de cada imagem.
+Gere 14 imagens SEPARADAS, uma para cada cena abaixo (cenas 61 a 74 do meu vídeo do canal "O Tio da Grana"). Antes de cada imagem, escreva na sua resposta o número da cena. NÃO escreva o número dentro da imagem.
 
 ESTILO (igual em todas):
 - Formato horizontal 16:9.
