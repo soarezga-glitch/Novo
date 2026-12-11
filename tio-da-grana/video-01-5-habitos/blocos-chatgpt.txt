@@ -8,7 +8,7 @@ ESTILO (igual em todas):
 - Textos curtos em português, letra de mão grossa e legível, escritos exatamente como estão entre aspas.
 
 PERSONAGENS (sempre iguais em todas as imagens):
-- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), sorriso simpático, sempre com a mesma roupa.
+- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), barba cheia grisalha, tatuagem no antebraço, relógio no pulso, camiseta preta. Sempre igual à imagem de referência anexada.
 - ZÉ: homem de uns 25 anos, magro, boné vermelho virado para trás, camiseta vermelha.
 - BETO: homem de uns 25 anos, cabelo preto curto, camiseta azul, mochila nas costas.
 - No atacadão, Zé e Beto usam colete de uniforme cinza por cima da camiseta.
@@ -41,7 +41,7 @@ ESTILO (igual em todas):
 - Textos curtos em português, letra de mão grossa e legível, escritos exatamente como estão entre aspas.
 
 PERSONAGENS (sempre iguais em todas as imagens):
-- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), sorriso simpático, sempre com a mesma roupa.
+- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), barba cheia grisalha, tatuagem no antebraço, relógio no pulso, camiseta preta. Sempre igual à imagem de referência anexada.
 - ZÉ: homem de uns 25 anos, magro, boné vermelho virado para trás, camiseta vermelha.
 - BETO: homem de uns 25 anos, cabelo preto curto, camiseta azul, mochila nas costas.
 - No atacadão, Zé e Beto usam colete de uniforme cinza por cima da camiseta.
@@ -74,7 +74,7 @@ ESTILO (igual em todas):
 - Textos curtos em português, letra de mão grossa e legível, escritos exatamente como estão entre aspas.
 
 PERSONAGENS (sempre iguais em todas as imagens):
-- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), sorriso simpático, sempre com a mesma roupa.
+- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), barba cheia grisalha, tatuagem no antebraço, relógio no pulso, camiseta preta. Sempre igual à imagem de referência anexada.
 - ZÉ: homem de uns 25 anos, magro, boné vermelho virado para trás, camiseta vermelha.
 - BETO: homem de uns 25 anos, cabelo preto curto, camiseta azul, mochila nas costas.
 - No atacadão, Zé e Beto usam colete de uniforme cinza por cima da camiseta.
@@ -107,7 +107,7 @@ ESTILO (igual em todas):
 - Textos curtos em português, letra de mão grossa e legível, escritos exatamente como estão entre aspas.
 
 PERSONAGENS (sempre iguais em todas as imagens):
-- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), sorriso simpático, sempre com a mesma roupa.
+- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), barba cheia grisalha, tatuagem no antebraço, relógio no pulso, camiseta preta. Sempre igual à imagem de referência anexada.
 - ZÉ: homem de uns 25 anos, magro, boné vermelho virado para trás, camiseta vermelha.
 - BETO: homem de uns 25 anos, cabelo preto curto, camiseta azul, mochila nas costas.
 - No atacadão, Zé e Beto usam colete de uniforme cinza por cima da camiseta.
@@ -140,7 +140,7 @@ ESTILO (igual em todas):
 - Textos curtos em português, letra de mão grossa e legível, escritos exatamente como estão entre aspas.
 
 PERSONAGENS (sempre iguais em todas as imagens):
-- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), sorriso simpático, sempre com a mesma roupa.
+- TIO DA GRANA: o apresentador, feito com base na minha foto anexada. Homem brasileiro, cabelo curto baixinho (NÃO é careca), barba cheia grisalha, tatuagem no antebraço, relógio no pulso, camiseta preta. Sempre igual à imagem de referência anexada.
 - ZÉ: homem de uns 25 anos, magro, boné vermelho virado para trás, camiseta vermelha.
 - BETO: homem de uns 25 anos, cabelo preto curto, camiseta azul, mochila nas costas.
 - No atacadão, Zé e Beto usam colete de uniforme cinza por cima da camiseta.
