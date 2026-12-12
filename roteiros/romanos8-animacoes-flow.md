@@ -1,0 +1,27 @@
+# Romanos 8: prompts de animação do Google Flow (ajustados às imagens finais)
+
+1. Slow camera push-in toward the young man in the foreground, oil lamp flames flickering gently, the older man on the right slowly reading the scroll, the listeners lean in slightly, dust particles floating in the warm light. Keep photorealistic, same faces. No speech, no lip sync, no text.
+2. Very slow zoom-in on his face, a single tear rolls down his cheek, a gentle smile of relief grows, the lamp light flickers softly behind him. Keep photorealistic, same face. No speech, no lip sync, no text.
+3. Slow camera movement from the parchment up to the man's face, he looks up thoughtfully then lowers his eyes and continues writing with the reed pen, dawn light slowly intensifying through the window, lamp flame flickering. Keep photorealistic, same face. No speech, no lip sync, no text.
+4. Slow camera dolly forward through the empty hall toward the broken chains, dust floating in the light shafts, the brazier fire flickering, the chains glint as the light reaches them. No people. No speech, no text.
+5. Gentle slow zoom-out, the father holds his son tightly and rocks him slightly, the son's shoulders shaking with emotion, the lamp light flickers softly. Keep photorealistic. No speech, no lip sync, no text.
+6. Camera follows the white dove as it rises with slow wing beats, dark clouds parting around it, golden light rays expanding. Keep photorealistic. No text.
+7. Slow camera orbit around the man as he looks toward the golden light, then he takes a first step onto the bright path, fog drifting over the dark path, the sun rising. Keep photorealistic, same face. No speech, no text.
+8. Camera tracks behind the child running with open arms toward the doorway, the figure in the doorway slowly opens his arms wider, he remains a completely dark silhouette with no face visible, golden light flaring softly. Keep photorealistic. No speech, no text.
+9. Slow pan across the table, the older man pats the young man's shoulder, the family laughing and smiling warmly, lamp flames flickering. Keep photorealistic, same faces. No speech, no lip sync, no text.
+10. Slow zoom-out, tiny golden light particles rising from the scroll and drifting toward the starry window, the lamp flame flickering, stars twinkling. No text on the scroll. No speech.
+11. The scale sways gently and settles further toward the glowing golden side, the light pulsing brighter, the dark clouds slowly clearing. Keep photorealistic. No text.
+12. Slow zoom-in on the elderly man, clouds moving across the sky, the light shaft slowly widening over him, his raised hands trembling gently. Keep photorealistic, same face. No speech, no lip sync, no text.
+13. Slow camera push-in toward the green sprout, the sunlight growing brighter on its leaves, the leaves unfolding slightly, wind moving the thorns gently. Keep photorealistic. No text.
+14. Time-lapse feel: the sun rising higher, mist slowly dissolving, light spreading across the valley and the river, leaves moving in the breeze. Keep photorealistic. No text.
+15. Very slow zoom-in, the warm golden glow slowly intensifying around the kneeling man, his shoulders relaxing as he slowly lifts his head a little, the lamp flame flickering. Keep photorealistic. No speech, no lip sync, no text.
+16. The glowing dove hovers with slow wing beats, light rays pulsing gently down onto the kneeling man, his hands raised, golden particles floating, city lights twinkling below. Keep photorealistic. No speech, no text.
+17. Close-up of the old hands pulling the golden thread through the loom, the golden pattern slowly spreading and glowing brighter across the dark tapestry, the lamp flame flickering in the background. Keep photorealistic. No text.
+18. Camera slowly travels down along the glowing chain from the stars toward the man on the hill, light pulsing through the links one by one, his cloak moving in the breeze, the dawn glow growing on the horizon. Keep photorealistic. No speech, no text.
+19. Slow zoom toward the cross, the sun rising behind it, light rays expanding, clouds drifting past the glow, mist moving in the valley. Keep photorealistic. No text.
+20. Slow camera rise from the broken chains on the floor up to the man standing free with open arms, he breathes in deeply, light flooding the hall, dust glowing in the sunbeams. Keep photorealistic, same face. No speech, no lip sync, no text.
+21. Camera tracks alongside the man walking against the wind, rain streaking, his red cloak blowing, he holds the scroll tighter to his chest, the golden light ahead growing stronger. Keep photorealistic, same face. No speech, no lip sync, no text.
+22. Slow zoom-out revealing the vastness of the sky, stars twinkling, the golden heart of light pulsing softly like a heartbeat, the man's cloak moving in the wind. Keep photorealistic. No speech, no text.
+23. The loose glowing puzzle pieces float and click into place one by one in the dove, final soft glow burst when the dove is complete, the dove gently moves its wings. No text on the scroll. No speech.
+24. Slow camera crane up from the man to the sunrise over the rooftops, he smiles with eyes closed in the warm light, birds crossing the golden sky, leaves moving. Keep photorealistic, same face. No speech, no lip sync, no text.
+25. Slow push-in toward the window following the golden path of light from the scroll out over the hills, stars twinkling, lamp flame flickering, final slow fade. No text on the scroll. No speech.
