@@ -1,6 +1,8 @@
 # Short "Bartimeu" (Marcos 10) — junta 8 clipes, encurta as pausas longas e evita cortes secos
 # pausas > 0,6 s dentro de cada clipe viram ~0,3 s (fusão curta de 0,15 s); entre clipes, fusão de 0,35 s
-import subprocess, glob, json, numpy as np
+import subprocess, glob, json, sys, numpy as np
+FIM2 = sys.argv[1] if len(sys.argv) > 1 else 'Siga o canal'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'bartimeu-short.mp4'
 W = json.load(open("palavras.json"))
 U = "/root/.claude/uploads/94a4c3e8-2639-5ba7-8b26-7b1b2821f111"
 F = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
@@ -35,7 +37,7 @@ for i, (p, a, b, x) in enumerate(pecas):
         d = b - a; T = d + HOLD
         v += (f",tpad=stop_mode=clone:stop_duration={HOLD}"
               f",drawtext=fontfile={F}:text='MARCOS 10':fontsize=110:fontcolor=white:borderw=6:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14:alpha='if(lt(t,{d-0.4}),0,min(1,(t-{d-0.4})/0.5))'"
-              f",drawtext=fontfile={F}:text='Siga o canal':fontsize=64:fontcolor=white:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14+150:alpha='if(lt(t,{d-0.1}),0,min(1,(t-{d-0.1})/0.5))'"
+              f",drawtext=fontfile={F}:text='{FIM2}':fontsize=64:fontcolor=white:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14+150:alpha='if(lt(t,{d-0.1}),0,min(1,(t-{d-0.1})/0.5))'"
               f",fade=t=out:st={T-0.6}:d=0.6")
         au += f",apad=pad_dur={HOLD},afade=t=out:st={d+1.0}:d=1.5"
     fc += [v + f"[v{i}]", au + f"[a{i}]"]
@@ -50,6 +52,6 @@ for i in range(1, len(pecas)):
 fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", f"[{pv}]", "-map", "[ao]",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "bartimeu-short.mp4"], check=True)
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT], check=True)
 print("peças:", len(pecas), " duração %.1f s (original 80 s)" % (acc + HOLD))
 for p, a, b, x in pecas: print(p.split('/')[-1][:8], "%.2f-%.2f" % (a, b))
