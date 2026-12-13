@@ -1,0 +1,55 @@
+# Short "Bartimeu" (Marcos 10) — junta 8 clipes, encurta as pausas longas e evita cortes secos
+# pausas > 0,6 s dentro de cada clipe viram ~0,3 s (fusão curta de 0,15 s); entre clipes, fusão de 0,35 s
+import subprocess, glob, json, numpy as np
+W = json.load(open("palavras.json"))
+U = "/root/.claude/uploads/94a4c3e8-2639-5ba7-8b26-7b1b2821f111"
+F = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+CLIPS = ["f9f82eed", "de495c7c", "b019ed1b", "a51d104f", "8ebd7fcf", "c4833446", "e53fc534", "c0696697"]
+LIM, PAUSA, PRE, POS, XI, XC, HOLD = -34, 0.6, 0.10, 0.22, 0.15, 0.35, 2.5
+def fala(path):
+    raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    n = 800; dur = len(x) / 16000
+    db = [20 * np.log10(np.sqrt((x[i*n:(i+1)*n] ** 2).mean()) + 1e-9) for i in range(len(x) // n)]
+    on = [i * 0.05 for i, d in enumerate(db) if d > LIM]
+    seg = []
+    for t in on:
+        if seg and t - seg[-1][1] < PAUSA: seg[-1][1] = t + 0.05
+        else: seg.append([t, t + 0.05])
+    return [[max(0, a - (PRE if i == 0 else POS)), min(dur, b + POS)] for i, (a, b) in enumerate(seg)], dur
+pecas = []  # (arquivo, ini, fim, fusão com a anterior)
+for c, k in enumerate(CLIPS):
+    p = glob.glob(f"{U}/{k}-*.mp4")[0]
+    seg, dur = fala(p)
+    ws = W[k]
+    seg = [s_ for s_ in seg if any(s_[0] <= (w[1] + w[2]) / 2 <= s_[1] for w in ws)]  # só trechos com fala
+    seg[-1][1] = min(dur, ws[-1][2] + 0.45)  # respiro no fim do clipe
+    for j, (a, b) in enumerate(seg):
+        pecas.append((p, a, b, 0 if not pecas else (XC if j == 0 else XI)))
+inp, fc, offs, acc = [], [], [], 0
+for i, (p, a, b, x) in enumerate(pecas):
+    inp += ["-i", p]
+    v = f"[{i}:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps=30,setsar=1"
+    au = f"[{i}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aresample=48000"
+    if i == len(pecas) - 1:
+        d = b - a; T = d + HOLD
+        v += (f",tpad=stop_mode=clone:stop_duration={HOLD}"
+              f",drawtext=fontfile={F}:text='MARCOS 10':fontsize=110:fontcolor=white:borderw=6:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14:alpha='if(lt(t,{d-0.4}),0,min(1,(t-{d-0.4})/0.5))'"
+              f",drawtext=fontfile={F}:text='Siga o canal':fontsize=64:fontcolor=white:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=h*0.14+150:alpha='if(lt(t,{d-0.1}),0,min(1,(t-{d-0.1})/0.5))'"
+              f",fade=t=out:st={T-0.6}:d=0.6")
+        au += f",apad=pad_dur={HOLD},afade=t=out:st={d+1.0}:d=1.5"
+    fc += [v + f"[v{i}]", au + f"[a{i}]"]
+    off = acc - x if i else 0
+    offs.append(off); acc = off + (b - a)
+pv, pa = "v0", "a0"
+for i in range(1, len(pecas)):
+    x = pecas[i][3]
+    fc.append(f"[{pv}][v{i}]xfade=transition=fade:duration={x}:offset={offs[i]:.3f}[xv{i}]")
+    fc.append(f"[{pa}][a{i}]acrossfade=d={x}:c1=qsin:c2=qsin[xa{i}]")
+    pv, pa = f"xv{i}", f"xa{i}"
+fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
+subprocess.run(["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", f"[{pv}]", "-map", "[ao]",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "bartimeu-short.mp4"], check=True)
+print("peças:", len(pecas), " duração %.1f s (original 80 s)" % (acc + HOLD))
+for p, a, b, x in pecas: print(p.split('/')[-1][:8], "%.2f-%.2f" % (a, b))
