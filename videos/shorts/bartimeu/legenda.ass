@@ -1,0 +1,57 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Leg,Inter,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,520,1
+Style: Tit,Inter ExtraBold,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,50,50,1010,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.00,0:00:04.66,Leg,,0,0,0,,mas Jesus parou,
+Dialogue: 0,0:00:04.66,0:00:06.25,Leg,,0,0,0,,por causa de um grito.
+Dialogue: 0,0:00:06.25,0:00:07.78,Leg,,0,0,0,,Bartimeu era cego.
+Dialogue: 0,0:00:07.78,0:00:08.98,Leg,,0,0,0,,Vivia de esmola
+Dialogue: 0,0:00:08.98,0:00:10.54,Leg,,0,0,0,,na beira do caminho.
+Dialogue: 0,0:00:10.59,0:00:11.85,Leg,,0,0,0,,Para todo mundo,
+Dialogue: 0,0:00:11.85,0:00:13.15,Leg,,0,0,0,,ele era invisível.
+Dialogue: 0,0:00:13.15,0:00:14.35,Leg,,0,0,0,,Até que ele ouviu
+Dialogue: 0,0:00:14.35,0:00:16.39,Leg,,0,0,0,,Jesus estava passando
+Dialogue: 0,0:00:16.39,0:00:18.37,Leg,,0,0,0,,e ele gritou Jesus
+Dialogue: 0,0:00:18.37,0:00:20.49,Leg,,0,0,0,,filho de Davi tem
+Dialogue: 0,0:00:20.49,0:00:21.81,Leg,,0,0,0,,misericórdia de mim
+Dialogue: 0,0:00:21.81,0:00:22.96,Leg,,0,0,0,,Mandaram ele calar
+Dialogue: 0,0:00:22.96,0:00:24.68,Leg,,0,0,0,,a boca e ele gritou
+Dialogue: 0,0:00:24.68,0:00:25.87,Leg,,0,0,0,,ainda mais alto.
+Dialogue: 0,0:00:25.87,0:00:26.51,Leg,,0,0,0,,Mas será
+Dialogue: 0,0:00:26.51,0:00:27.55,Leg,,0,0,0,,que Jesus ouviu?
+Dialogue: 0,0:00:27.55,0:00:29.46,Leg,,0,0,0,,Jesus ouviu e parou.
+Dialogue: 0,0:00:29.46,0:00:31.29,Leg,,0,0,0,,No meio de todo mundo,
+Dialogue: 0,0:00:31.29,0:00:32.15,Leg,,0,0,0,,ele parou
+Dialogue: 0,0:00:32.15,0:00:33.45,Leg,,0,0,0,,por um mendigo cego.
+Dialogue: 0,0:00:33.45,0:00:35.17,Leg,,0,0,0,,Ele jogou a capa fora,
+Dialogue: 0,0:00:35.17,0:00:35.87,Leg,,0,0,0,,era tudo
+Dialogue: 0,0:00:35.87,0:00:36.76,Leg,,0,0,0,,o que ele tinha,
+Dialogue: 0,0:00:36.76,0:00:37.91,Leg,,0,0,0,,e foi até Jesus
+Dialogue: 0,0:00:37.91,0:00:39.61,Leg,,0,0,0,,sem enxergar o caminho.
+Dialogue: 0,0:00:39.61,0:00:40.85,Leg,,0,0,0,,Jesus disse,
+Dialogue: 0,0:00:41.03,0:00:41.81,Leg,,0,0,0,,vai,
+Dialogue: 0,0:00:42.09,0:00:43.39,Leg,,0,0,0,,a tua fé te salvou
+Dialogue: 0,0:00:43.39,0:00:44.22,Leg,,0,0,0,,e na mesma
+Dialogue: 0,0:00:44.22,0:00:45.52,Leg,,0,0,0,,hora os olhos
+Dialogue: 0,0:00:45.52,0:00:46.70,Leg,,0,0,0,,dele se abriram.
+Dialogue: 0,0:00:46.70,0:00:47.47,Leg,,0,0,0,,Ele não voltou
+Dialogue: 0,0:00:47.47,0:00:48.67,Leg,,0,0,0,,para a beira do caminho.
+Dialogue: 0,0:00:48.91,0:00:50.07,Leg,,0,0,0,,Ele seguiu Jesus.
+Dialogue: 0,0:00:50.17,0:00:51.11,Leg,,0,0,0,,Se você também precisa
+Dialogue: 0,0:00:51.11,0:00:52.41,Leg,,0,0,0,,gritar por Ele hoje,
+Dialogue: 0,0:00:52.41,0:00:52.93,Leg,,0,0,0,,comenta,
+Dialogue: 0,0:00:52.93,0:00:54.25,Leg,,0,0,0,,tem misericórdia de mim.
+Dialogue: 0,0:00:54.25,0:00:54.71,Leg,,0,0,0,,Curte,
+Dialogue: 0,0:00:54.71,0:00:55.55,Leg,,0,0,0,,segue o canal e vem
+Dialogue: 0,0:00:55.55,0:00:56.25,Leg,,0,0,0,,ligar as peças
+Dialogue: 0,0:00:56.25,0:00:57.03,Leg,,0,0,0,,da Bíblia.
+Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\fad(150,300)}POR QUE ELE JOGOU FORA\NA ÚNICA COISA\N{\c&H3FC8F5&}QUE TINHA?
