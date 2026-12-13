@@ -72,11 +72,11 @@ for j, c in enumerate(chunks):
     if j + 1 < len(chunks): en = min(en, chunks[j + 1][0][1] - 0.05)
     ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},Leg,,0,0,0,,{' '.join(w[0] for w in c)}")
 d1 = CL[0][2] - CL[0][1]
-ev.append(f"Dialogue: 1,{ts(0)},{ts(d1)},Tit,,0,0,0,,{{\\fad(150,300)}}POR QUE JESUS\\NPAROU TUDO\\NPOR CAUSA DE\\N{{\\c&H3FC8F5&}}UM TOQUE?")
-ev.append(f"Dialogue: 1,{ts(0.3)},{ts(d1)},Ref,,0,0,0,,{{\\fad(300,300)}}MARCOS 5")
+ev.append(f"Dialogue: 1,{ts(0)},{ts(3.0)},Tit,,0,0,0,,{{\\fad(150,300)}}POR QUE JESUS PAROU\\NTUDO POR CAUSA DE\\N{{\\c&H3FC8F5&}}UM TOQUE?")
+ev.append(f"Dialogue: 1,{ts(0.3)},{ts(3.0)},Ref,,0,0,0,,{{\\fad(300,300)}}MARCOS 5")
 fe = offs[-1] + CL[-1][2] - CL[-1][1]
-ev.append(f"Dialogue: 1,{ts(fe-0.6)},{ts(total)},Tit,,0,0,0,,{{\\fad(400,0)}}MARCOS 5")
-ev.append(f"Dialogue: 1,{ts(fe-0.3)},{ts(total)},Ref,,0,0,0,,{{\\fad(400,0)}}{FIM2}")
+ev.append(f"Dialogue: 1,{ts(fe-0.6)},{ts(total)},TitFim,,0,0,0,,{{\\fad(400,0)}}MARCOS 5")
+ev.append(f"Dialogue: 1,{ts(fe-0.3)},{ts(total)},RefFim,,0,0,0,,{{\\fad(400,0)}}{FIM2}")
 ass = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -85,9 +85,11 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Leg,Inter,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1
-Style: Tit,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,60,60,250,1
-Style: Ref,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,8,60,60,800,1
+Style: Leg,Inter,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,250,1
+Style: Tit,Inter ExtraBold,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,2,60,60,235,1
+Style: Ref,Inter,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,2,60,60,170,1
+Style: TitFim,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,60,60,250,1
+Style: RefFim,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,8,60,60,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

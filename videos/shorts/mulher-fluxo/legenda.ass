@@ -6,9 +6,11 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Leg,Inter,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,560,1
-Style: Tit,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,60,60,250,1
-Style: Ref,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,8,60,60,800,1
+Style: Leg,Inter,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,250,1
+Style: Tit,Inter ExtraBold,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,2,60,60,235,1
+Style: Ref,Inter,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,2,60,60,170,1
+Style: TitFim,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,60,60,250,1
+Style: RefFim,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,4,0,1,5,2,8,60,60,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -57,7 +59,7 @@ Dialogue: 0,0:01:03.58,0:01:04.22,Leg,,0,0,0,,segue o canal
 Dialogue: 0,0:01:04.22,0:01:05.18,Leg,,0,0,0,,e vem ligar
 Dialogue: 0,0:01:05.18,0:01:06.18,Leg,,0,0,0,,as peças da Bíblia
 Dialogue: 0,0:01:06.18,0:01:07.08,Leg,,0,0,0,,com a gente.
-Dialogue: 1,0:00:00.00,0:00:05.50,Tit,,0,0,0,,{\fad(150,300)}POR QUE JESUS\NPAROU TUDO\NPOR CAUSA DE\N{\c&H3FC8F5&}UM TOQUE?
-Dialogue: 1,0:00:00.30,0:00:05.50,Ref,,0,0,0,,{\fad(300,300)}MARCOS 5
-Dialogue: 1,0:01:06.44,0:01:09.54,Tit,,0,0,0,,{\fad(400,0)}MARCOS 5
-Dialogue: 1,0:01:06.74,0:01:09.54,Ref,,0,0,0,,{\fad(400,0)}Siga o canal
+Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\fad(150,300)}POR QUE JESUS PAROU\NTUDO POR CAUSA DE\N{\c&H3FC8F5&}UM TOQUE?
+Dialogue: 1,0:00:00.30,0:00:03.00,Ref,,0,0,0,,{\fad(300,300)}MARCOS 5
+Dialogue: 1,0:01:06.44,0:01:09.54,TitFim,,0,0,0,,{\fad(400,0)}MARCOS 5
+Dialogue: 1,0:01:06.74,0:01:09.54,RefFim,,0,0,0,,{\fad(400,0)}Siga o canal
