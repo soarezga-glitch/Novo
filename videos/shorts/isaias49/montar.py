@@ -63,21 +63,52 @@ for i in range(1, len(pecas)):
     fc.append(f"[{pv}][v{i}]xfade=transition=fade:duration={x}:offset={offs[i]:.3f}[xv{i}]")
     fc.append(f"[{pa}][a{i}]acrossfade=d={x}:c1=qsin:c2=qsin[xa{i}]")
     pv, pa = f"xv{i}", f"xa{i}"
-# ---- gatilho nos 3 primeiros segundos ----
-open("titulo.ass", "w").write("""[Script Info]
+# ---- título (3 s) + legenda (ASS) ----
+def ts(t):
+    t = max(0, t); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
+words, usadas = [], set()
+for i, (p, a, b, x, k) in enumerate(pecas):
+    for n, (w, s_, e) in enumerate(W[k]):
+        if (k, n) not in usadas and e > a + 0.02 and s_ < b - 0.02:
+            usadas.add((k, n))
+            words.append([w, offs[i] + max(s_, a) - a, offs[i] + min(e, b) - a])
+FRACAS = {"e", "de", "o", "a", "os", "as", "com", "do", "da", "num", "nos", "na", "no", "em", "que", "um", "uma", "se", "te", "me", "por", "para", "sem", "os", "nas", "das", "dos", "ao", "esse", "eu"}
+sent, cur = [], []
+for wd in words:
+    cur.append(wd)
+    if wd[0][-1] in ",.?!": sent.append(cur); cur = []
+if cur: sent.append(cur)
+def L(c): return len(" ".join(w[0] for w in c))
+def parte(c):
+    if L(c) <= 20: return [c]
+    best = None
+    for q in range(1, len(c)):
+        pen = abs(L(c[:q]) - L(c[q:])) + (30 if c[q-1][0].lower() in FRACAS else 0) - (8 if c[q][0].lower() in ("e", "sem") else 0)
+        if best is None or pen < best[0]: best = (pen, q)
+    return parte(c[:best[1]]) + parte(c[best[1]:])
+chunks = [q for c in sent for q in parte(c)]
+ev = []
+for j, c in enumerate(chunks):
+    if c[-1][2] < 3.0: continue          # durante o título não há legenda
+    st = max(c[0][1] - 0.05, 3.0); en = c[-1][2] + 0.35
+    if j + 1 < len(chunks): en = min(en, chunks[j + 1][0][1] - 0.05)
+    ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},Leg,,0,0,0,,{' '.join(w[0] for w in c)}")
+ev.append("Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\\fad(150,300)}SE VOCÊ SE SENTE\\N{\\c&H3FC8F5&}ESQUECIDO{\\c&HFFFFFF&},\\NNÃO PASSE ESTE VÍDEO")
+open("legenda.ass", "w").write("""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
+WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Leg,Inter,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,160,160,560,1
 Style: Tit,Inter ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,50,50,1070,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\\fad(150,300)}SE VOCÊ SE SENTE\\N{\\c&H3FC8F5&}ESQUECIDO{\\c&HFFFFFF&},\\NNÃO PASSE ESTE VÍDEO
-""")
-fc.append(f"[{pv}]subtitles=titulo.ass[vs]"); pv = "vs"
+""" + "\n".join(ev) + "\n")
+fc.append(f"[{pv}]subtitles=legenda.ass[vs]"); pv = "vs"
 fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", f"[{pv}]", "-map", "[ao]",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",

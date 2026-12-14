@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Leg,Inter,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,2,2,160,160,560,1
+Style: Tit,Inter ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,50,50,1070,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.00,0:00:03.66,Leg,,0,0,0,,O povo de Deus disse
+Dialogue: 0,0:00:03.66,0:00:04.98,Leg,,0,0,0,,exatamente isso.
+Dialogue: 0,0:00:04.98,0:00:05.62,Leg,,0,0,0,,O Senhor
+Dialogue: 0,0:00:05.62,0:00:06.96,Leg,,0,0,0,,me abandonou,
+Dialogue: 0,0:00:07.16,0:00:07.50,Leg,,0,0,0,,o Senhor
+Dialogue: 0,0:00:07.50,0:00:08.88,Leg,,0,0,0,,se esqueceu de mim.
+Dialogue: 0,0:00:08.88,0:00:09.60,Leg,,0,0,0,,E a resposta
+Dialogue: 0,0:00:09.60,0:00:10.43,Leg,,0,0,0,,de Deus foi
+Dialogue: 0,0:00:10.43,0:00:11.09,Leg,,0,0,0,,uma pergunta
+Dialogue: 0,0:00:11.09,0:00:11.61,Leg,,0,0,0,,que ninguém
+Dialogue: 0,0:00:11.61,0:00:12.41,Leg,,0,0,0,,esperava.
+Dialogue: 0,0:00:12.41,0:00:13.30,Leg,,0,0,0,,Pode uma mãe
+Dialogue: 0,0:00:13.30,0:00:14.24,Leg,,0,0,0,,se esquecer
+Dialogue: 0,0:00:14.24,0:00:15.32,Leg,,0,0,0,,do próprio filho?
+Dialogue: 0,0:00:15.32,0:00:16.17,Leg,,0,0,0,,Ainda que ela
+Dialogue: 0,0:00:16.17,0:00:17.23,Leg,,0,0,0,,se esqueça,
+Dialogue: 0,0:00:17.23,0:00:17.67,Leg,,0,0,0,,eu não
+Dialogue: 0,0:00:17.67,0:00:18.95,Leg,,0,0,0,,me esquecerei de ti.
+Dialogue: 0,0:00:18.95,0:00:20.26,Leg,,0,0,0,,E ele provou,
+Dialogue: 0,0:00:20.26,0:00:21.20,Leg,,0,0,0,,gravou você
+Dialogue: 0,0:00:21.20,0:00:22.00,Leg,,0,0,0,,nas palmas
+Dialogue: 0,0:00:22.00,0:00:23.08,Leg,,0,0,0,,das mãos dele.
+Dialogue: 0,0:00:23.08,0:00:23.91,Leg,,0,0,0,,Você não é
+Dialogue: 0,0:00:23.91,0:00:24.72,Leg,,0,0,0,,esquecido.
+Dialogue: 0,0:00:24.72,0:00:26.00,Leg,,0,0,0,,Você é gravado
+Dialogue: 0,0:00:26.00,0:00:27.04,Leg,,0,0,0,,nas mãos de Deus.
+Dialogue: 0,0:00:27.04,0:00:28.17,Leg,,0,0,0,,Comenta aqui,
+Dialogue: 0,0:00:28.21,0:00:28.77,Leg,,0,0,0,,Deus não
+Dialogue: 0,0:00:28.77,0:00:29.71,Leg,,0,0,0,,se esqueceu de mim
+Dialogue: 0,0:00:29.71,0:00:31.21,Leg,,0,0,0,,e manda esse vídeo
+Dialogue: 0,0:00:31.21,0:00:31.75,Leg,,0,0,0,,para alguém
+Dialogue: 0,0:00:31.75,0:00:32.43,Leg,,0,0,0,,que precisa
+Dialogue: 0,0:00:32.43,0:00:33.67,Leg,,0,0,0,,ouvir isso hoje.
+Dialogue: 0,0:00:33.67,0:00:34.67,Leg,,0,0,0,,Segue a página
+Dialogue: 0,0:00:34.67,0:00:35.29,Leg,,0,0,0,,para receber
+Dialogue: 0,0:00:35.29,0:00:35.95,Leg,,0,0,0,,uma palavra
+Dialogue: 0,0:00:35.95,0:00:37.23,Leg,,0,0,0,,todos os dias.
+Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\fad(150,300)}SE VOCÊ SE SENTE\N{\c&H3FC8F5&}ESQUECIDO{\c&HFFFFFF&},\NNÃO PASSE ESTE VÍDEO
