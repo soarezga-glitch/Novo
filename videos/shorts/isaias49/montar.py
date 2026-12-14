@@ -63,6 +63,21 @@ for i in range(1, len(pecas)):
     fc.append(f"[{pv}][v{i}]xfade=transition=fade:duration={x}:offset={offs[i]:.3f}[xv{i}]")
     fc.append(f"[{pa}][a{i}]acrossfade=d={x}:c1=qsin:c2=qsin[xa{i}]")
     pv, pa = f"xv{i}", f"xa{i}"
+# ---- gatilho nos 3 primeiros segundos ----
+open("titulo.ass", "w").write("""[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Tit,Inter ExtraBold,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,8,50,50,1070,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\\fad(150,300)}SE VOCÊ SE SENTE\\N{\\c&H3FC8F5&}ESQUECIDO{\\c&HFFFFFF&},\\NNÃO PASSE ESTE VÍDEO
+""")
+fc.append(f"[{pv}]subtitles=titulo.ass[vs]"); pv = "vs"
 fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", f"[{pv}]", "-map", "[ao]",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
