@@ -4,6 +4,7 @@ import subprocess, glob, json, sys
 U = "/root/.claude/uploads/94a4c3e8-2639-5ba7-8b26-7b1b2821f111"
 FIM2 = sys.argv[1] if len(sys.argv) > 1 else "Siga a página"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "marcos5-facebook.mp4"
+LIMPO = len(sys.argv) > 3 and sys.argv[3] == "limpo"   # sem título, sem legenda, sem texto final
 W = json.load(open("palavras.json"))
 # (clipe, início, fim, fusão com o anterior)
 CL = [("ead4d3c2", 2.10, 7.60, 0),     # 1 Por que Jesus parou... (pausa inicial cortada)
@@ -15,7 +16,7 @@ CL = [("ead4d3c2", 2.10, 7.60, 0),     # 1 Por que Jesus parou... (pausa inicial
       ("31011603", 0.00, 9.95, 0.35),  # 7 filha, a tua fé te salvou
       ("a52c18b5", 0.00, 2.64, 0.35),  # 8a ...tocar em Jesus hoje
       ("a52c18b5", 3.40, 9.95, 0.10)]  # 8b comenta aqui (sem o "e hoje" repetido)
-HOLD = 2.5
+HOLD = 1.0 if LIMPO else 2.5
 inp, fc, offs = [], [], []
 acc = 0
 for i, (k, a, b, x) in enumerate(CL):
@@ -94,8 +95,8 @@ Style: RefFim,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(ev) + "\n"
-open("legenda.ass", "w").write(ass)
-fc.append(f"[{pv}]subtitles=legenda.ass[vo]")
+if not LIMPO: open("legenda.ass", "w").write(ass)
+fc.append(f"[{pv}]null[vo]" if LIMPO else f"[{pv}]subtitles=legenda.ass[vo]")
 fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
 cmd = ["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", "[vo]", "-map", "[ao]",
        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
