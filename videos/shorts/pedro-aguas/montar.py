@@ -9,14 +9,14 @@ U = "/root/.claude/uploads/94a4c3e8-2639-5ba7-8b26-7b1b2821f111"
 F = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 CLIPS = ["b2f5be49", "6ca907db", "762d4bec", "1366563f", "85f67540", "a6c9e9fd", "b0a061b2", "ff99d13d"]
 # ajustes manuais: início real da fala (clipe com música alta) e hesitações removidas
-INICIO = {"b2f5be49": 2.62, "6ca907db": 2.55, "762d4bec": 1.00, "1366563f": 0.95}
-TIRAR = {"1366563f": [(4.45, 6.12)], "a6c9e9fd": [(3.00, 5.30)], "b0a061b2": [(6.95, 7.50)]}
+INICIO = {'b2f5be49': 3.3, '6ca907db': 2.6, '762d4bec': 1.05, '1366563f': 1.0, '85f67540': 0.4, 'b0a061b2': 0.4}
+TIRAR = {'b2f5be49': [(4.85, 5.38)], '6ca907db': [(4.25, 4.58), (6.5, 6.83)], '762d4bec': [(4.57, 4.82), (5.24, 5.98), (7.35, 7.53)], '1366563f': [(2.65, 2.88), (4.45, 6.78)], '85f67540': [(1.55, 1.83), (2.85, 3.13), (5.5, 6.08), (7.05, 7.4)], 'a6c9e9fd': [(1.0, 1.18), (2.95, 5.63)], 'b0a061b2': [(4.5, 4.88), (5.75, 5.93), (6.92, 7.52)], 'ff99d13d': [(2.05, 3.18), (3.95, 4.18), (5.35, 5.83)]}
 # cena 4: o mar acalma na imagem antes de Jesus falar -> usa só a parte da tempestade (0,2–4,4 s),
 # esticada para durar a fala; a calmaria aparece na cena 5, em "o vento parou"
 TEMPESTADE = {}
 INTEIRO = set()
 XM = 0.06
-LIM, PAUSA, PRE, POS, XI, XC, HOLD = -34, 0.6, 0.10, 0.22, 0.15, 0.35, 1.0
+LIM, PAUSA, PRE, POS, XI, XC, HOLD = -34, 0.6, 0.08, 0.15, 0.15, 0.35, 1.0
 def fala(path):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", path, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
     x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
@@ -34,7 +34,7 @@ for c, k in enumerate(CLIPS):
     seg, dur = fala(p)
     ws = W[k]
     seg = [s_ for s_ in seg if any(s_[0] <= (w[1] + w[2]) / 2 <= s_[1] for w in ws)]  # só trechos com fala
-    seg[-1][1] = min(dur, ws[-1][2] + 0.45)  # respiro no fim do clipe
+    seg[-1][1] = min(dur, ws[-1][2] + 0.30)  # respiro no fim do clipe
     seg = [[a, b, None] for a, b in seg]
     if k in INTEIRO: seg = [[seg[0][0], seg[-1][1], None]]
     if k in INICIO: seg[0][0] = INICIO[k]
