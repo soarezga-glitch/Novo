@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Tit,Inter ExtraBold,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,7,4,2,30,30,220,1
+Style: Leg,Inter ExtraBold,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,7,3,2,50,50,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\fad(150,300)}POR QUE {\c&H3FC8F5&}JESUS{\c&HFFFFFF&} PASSOU\NBARRO NOS OLHOS\NDE UM CEGO?
+Dialogue: 0,0:00:03.00,0:00:03.34,Leg,,0,0,0,,QUEM PECOU PARA ELE
+Dialogue: 0,0:00:03.34,0:00:04.10,Leg,,0,0,0,,NASCER ASSIM?
+Dialogue: 0,0:00:04.10,0:00:04.96,Leg,,0,0,0,,FEZ BARRO,
+Dialogue: 0,0:00:04.96,0:00:06.65,Leg,,0,0,0,,PÔS NOS OLHOS DELE E DISSE,
+Dialogue: 0,0:00:06.78,0:00:07.27,Leg,,0,0,0,,VAI,
+Dialogue: 0,0:00:07.38,0:00:09.04,Leg,,0,0,0,,LAVA-TE NO TANQUE DE SILOÉ.
+Dialogue: 0,0:00:09.04,0:00:09.75,Leg,,0,0,0,,ELE FOI,
+Dialogue: 0,0:00:09.90,0:00:11.24,Leg,,0,0,0,,LAVOU-SE E VOLTOU
+Dialogue: 0,0:00:11.24,0:00:12.02,Leg,,0,0,0,,ENXERGANDO.
+Dialogue: 0,0:00:12.02,0:00:13.44,Leg,,0,0,0,,EU ERA CEGO E AGORA
+Dialogue: 0,0:00:13.44,0:00:14.32,Leg,,0,0,0,,EU VEJO.
+Dialogue: 0,0:00:14.32,0:00:15.00,Leg,,0,0,0,,SE ESSA HISTÓRIA
+Dialogue: 0,0:00:15.00,0:00:16.03,Leg,,0,0,0,,TOCOU VOCÊ,
+Dialogue: 0,0:00:16.14,0:00:17.71,Leg,,0,0,0,,SEGUE O CANAL E COMENTA,
+Dialogue: 0,0:00:17.84,0:00:18.67,Leg,,0,0,0,,EU CREIO.

@@ -93,7 +93,7 @@ Style: Tit,Inter ExtraBold,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.00,0:00:03.00,Tit,,0,0,0,,{\\fad(150,300)}POR QUE {\\c&H3FC8F5&}JESUS{\\c&HFFFFFF&} CHAMOU\\NUM HOMEM QUE ESTAVA\\NESCONDIDO NUMA ÁRVORE?
 """)
-    fc.append(f"[{pv}]subtitles=gancho.ass[vs]"); pv = "vs"
+    fc.append(f"[{pv}]subtitles=texto.ass[vs]"); pv = "vs"
 fc.append(f"[{pa}]loudnorm=I=-14:TP=-1.5:LRA=11[ao]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inp, "-filter_complex", ";".join(fc), "-map", f"[{pv}]", "-map", "[ao]",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
